@@ -137,8 +137,8 @@ test('unknown application route renders the intentional soft 404', async ({
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toContain('text/html')
   await page.goto('/preview-verification-unknown-route')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'A path yet to be explored',
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Page not found',
   )
   await expect(page).toHaveTitle(/Page not found/)
   await testInfo.attach('unknown-route-status.txt', {
@@ -285,24 +285,27 @@ test('responsive navigation, themes, figures, links, and axe checks', async ({
   ).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('#main')).toBeFocused()
-  if (testInfo.project.name.startsWith('mobile')) {
-    const menu = page.getByRole('button', { name: 'Open menu' })
-    await menu.click()
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  if (await menu.isVisible()) {
+    await menu.focus()
+    await page.keyboard.press('Enter')
     await expect(
       page.getByRole('navigation', { name: 'Mobile navigation' }),
     ).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(menu).toBeFocused()
-    await menu.click()
-    await page
+    await page.keyboard.press('Enter')
+    const researchLink = page
       .getByRole('navigation', { name: 'Mobile navigation' })
       .getByRole('link', { name: 'Research', exact: true })
-      .click()
+    await researchLink.focus()
+    await page.keyboard.press('Enter')
   } else {
-    await page
+    const researchLink = page
       .getByRole('navigation', { name: 'Main navigation' })
       .getByRole('link', { name: 'Research', exact: true })
-      .click()
+    await researchLink.focus()
+    await page.keyboard.press('Enter')
   }
   await expect(page).toHaveURL('/research')
   await page.getByRole('button', { name: 'Switch to dark theme' }).click()
@@ -320,10 +323,14 @@ test('responsive navigation, themes, figures, links, and axe checks', async ({
   await expect(trigger).toBeFocused()
   await expectVisibleImagesLoaded(page)
   await observation.navigate(() => page.goto('/contact'))
-  await expect(page.locator('.contact-email')).toHaveAttribute(
-    'href',
-    'mailto:tsakib42@tntech.edu',
-  )
+  await expect(page.locator('.contact-email')).toHaveCount(2)
+  const contactEmails = page.locator('.contact-email-list')
+  await expect(
+    contactEmails.getByRole('link', { name: 'tsakib42@tntech.edu' }),
+  ).toHaveAttribute('href', 'mailto:tsakib42@tntech.edu')
+  await expect(
+    contactEmails.getByRole('link', { name: 'thsakib.mist@gmail.com' }),
+  ).toHaveAttribute('href', 'mailto:thsakib.mist@gmail.com')
   for (const href of [
     'https://www.linkedin.com/in/tahmid-hasan-sakib/',
     'https://github.com/Thsakib62',

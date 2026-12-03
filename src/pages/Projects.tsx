@@ -26,7 +26,10 @@ export function Projects() {
   )
   return (
     <div className="container page-content">
-      <PageIntro eyebrow="Project index" title="Ideas, made tangible.">
+      <PageIntro
+        eyebrow="Project index"
+        title="Engineering Projects & Case Studies"
+      >
         Research and engineering case studies, from physical adversarial
         perception to secure robotics and embedded validation.
       </PageIntro>

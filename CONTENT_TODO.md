@@ -41,15 +41,10 @@ This portfolio separates supported facts from provisional wording. Review the su
 ## Links and documents
 
 - [x] Owner supplied and authorized institutional email, GitHub, LinkedIn, Google Scholar, ORCID, and Kaggle links. The Contact page uses these exact details.
-- [x] Owner explicitly approved the current content, pending statuses, and limitations of all six exact RC2 PDFs. Each source SHA-256 matched the private release manifest before copying; only these six PDFs were added under `public/documents/`. The typed document entries now expose their same-origin download links. No DOCX source or private release record was copied.
-- [x] Approved PDF release hashes, in the order shown on the CV / Resume page:
-  - Academic CV — `28E01298BD964FD9F68A6121891DA5710F5AB194BB47B9F3935638CF140AA7FD`
-  - General Engineering Resume — `45430E0E0B600DD027F1D09254941975A3F6EEF17E8536D2CBEA1FBAB3F1BDFC`
-  - Embedded Systems / Robotics Resume — `7A442726646DB94CCF0C55AA269E9F1A2E3724BE5959AFCEE3E81F182332E878`
-  - AI / ML / Computer Vision Resume — `14D431F6238E7ACD0AE7170DFA2D3226DE1E10A3E9E4C36FB35642699EAEF78C`
-  - Hardware / Electrical Engineering Resume — `CDC5B459495DFD25557C9E8D7E15A1F2CE76D4FBAE115CD52399F2BCD606F6F1`
-  - Research / Simulation Resume — `70E54FC65A07A13B4A8108A0A8F1D48BEBB0FD44AF7C4D8415E28FE68667F20B`
-- [ ] Verify the six public PDF URLs, MIME types, download behavior, checksum integrity, and keyboard/accessibility behavior in a Cloudflare preview after separate preview authorization. DOCX sources remain private.
+- [x] Owner approved the exact finalized two-page engineering resume PDF for public distribution. The source and public copy must retain SHA-256 `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457`. The six earlier public CV/resume PDFs are removed from new builds; private archives remain untouched.
+- [ ] Verify the new `/documents/Tahmid_Hasan_Sakib_Resume.pdf` URL, MIME type, download behavior, checksum, native preview, and keyboard/accessibility behavior on a newly authorized Cloudflare preview. Existing historical deployments may still serve the earlier six PDF paths.
+- [ ] The finalized PDF itself includes owner-approved personal contact information. The website Contact page remains on the institutional email; confirm separately before changing any contact details outside the PDF.
+- [ ] Reconcile the resume's REDAP “under review” line with completed full-submission confirmation. The website retains “registered; full submission pending” until verified. Review the IEEE Xplore document reference and final citation metadata before updating the site publication record.
 - [ ] Perform a human screen-reader check of PDF reading order and links if required for final accessibility signoff. Tagged PDFs and selectable text do not establish PDF/UA compliance.
 - [ ] Verify any future lab/institution profile or personal domain link before adding it.
 - [ ] Provide approved repository and demo links. There are no guessed URLs in the site.
@@ -63,7 +58,7 @@ This portfolio separates supported facts from provisional wording. Review the su
 - [x] Phase 7G.3 prepared an opt-in live preview smoke suite and controlled project-creation instructions. The command requires an explicit preview URL and project name; it is excluded from the normal local test suite. No Cloudflare project or deployment was created.
 - [ ] Obtain separate owner authorization for any Pages project, temporary holding-page deployment, publicly accessible preview upload, GitHub connection, or Access configuration. A Git-integrated project with `main` as production may publish the site immediately.
 - [ ] Choose the actual production `*.pages.dev` URL or later custom domain. Decide canonical URL, sitemap, indexing policy, and social-preview image after the URL and asset rights are confirmed. Production indexing is proposed; preview `noindex` must be checked on Cloudflare.
-- [ ] Verify Pages build logs and resolved Node version, direct SPA routes/refresh, unknown routes, all six live PDF MIME types/downloads/hashes, and missing-document HTTP 404 on an authorized Cloudflare preview. Local Vite preview is not a Cloudflare routing test.
+- [ ] Verify Pages build logs and resolved Node version, direct SPA routes/refresh, unknown routes, the new single resume PDF MIME type/download/hash, removed old PDF paths, and missing-document HTTP 404 on an authorized updated Cloudflare preview. Local Vite preview is not a Cloudflare routing test.
 - [ ] Complete real-device and screen-reader review of the site and public PDFs; confirm light/dark themes and 360–1440 px layouts on the deployed preview.
 - [ ] Review public research copy, metrics, figures, attribution, and security-disclosure limits with the owner and relevant collaborators before public launch.
 - [ ] Review all public copy and status labels, then authorize deployment separately. This audit phase does not deploy the site.

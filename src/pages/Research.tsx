@@ -55,7 +55,7 @@ export function Research() {
       <div className="container page-content">
         <PageIntro
           eyebrow="Research & publications"
-          title="Building trust into autonomy."
+          title="Autonomous Systems Research"
         >
           I investigate how autonomous systems perceive, decide, and respond
           under real-world and adversarial conditions.

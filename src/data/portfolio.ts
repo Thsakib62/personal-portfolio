@@ -1,10 +1,10 @@
 import {
   publicPdfPath,
-  type CvDocument,
+  type PublicDocument,
   type Project,
   type Publication,
 } from './models'
-export type { CvDocument, Project, Publication } from './models'
+export type { PublicDocument, Project, Publication } from './models'
 
 // Public content combines owner-confirmed professional facts with source-checked
 // research descriptions. Publisher metadata is used only where verified.
@@ -68,73 +68,15 @@ export const professionalContact = {
   ] satisfies ProfessionalProfileLink[],
 }
 
-// The six owner-approved PDFs are served from this site's documents directory.
-export const cvDocumentCategories: CvDocument[] = [
-  {
-    state: 'available',
-    title: 'Academic Curriculum Vitae',
-    description:
-      'Academic background, research experience, publications, projects, and achievements.',
-    pdfUrl: publicPdfPath('/documents/Tahmid_Hasan_Sakib_Academic_CV.pdf'),
-    downloadLabel: 'Download academic curriculum vitae',
-    format: 'PDF',
-  },
-  {
-    state: 'available',
-    title: 'General Engineering Resume',
-    description:
-      'A concise view of professional background and transferable engineering qualifications.',
-    pdfUrl: publicPdfPath(
-      '/documents/Tahmid_Hasan_Sakib_General_Engineering_Resume.pdf',
-    ),
-    downloadLabel: 'Download general engineering resume',
-    format: 'PDF',
-  },
-  {
-    state: 'available',
-    title: 'Embedded Systems / Robotics Resume',
-    description:
-      'Embedded software, Linux, ROS 2, NVIDIA Jetson, sensors, integration, and testing.',
-    pdfUrl: publicPdfPath(
-      '/documents/Tahmid_Hasan_Sakib_Embedded_Robotics_Resume.pdf',
-    ),
-    downloadLabel: 'Download embedded systems and robotics resume',
-    format: 'PDF',
-  },
-  {
-    state: 'available',
-    title: 'AI / Machine Learning / Computer Vision Resume',
-    description:
-      'Machine learning, autonomous perception, adversarial robustness, and embedded AI.',
-    pdfUrl: publicPdfPath(
-      '/documents/Tahmid_Hasan_Sakib_AI_ML_Computer_Vision_Resume.pdf',
-    ),
-    downloadLabel: 'Download AI, machine learning, and computer vision resume',
-    format: 'PDF',
-  },
-  {
-    state: 'available',
-    title: 'Hardware / Electrical Engineering Resume',
-    description:
-      'Electronics, microcontrollers, hardware interfaces, testing, and validation.',
-    pdfUrl: publicPdfPath(
-      '/documents/Tahmid_Hasan_Sakib_Hardware_Electrical_Resume.pdf',
-    ),
-    downloadLabel: 'Download hardware and electrical engineering resume',
-    format: 'PDF',
-  },
-  {
-    state: 'available',
-    title: 'Research / Simulation Resume',
-    description:
-      'Research prototyping, CARLA simulation, controlled physical experiments, modeling, and system validation.',
-    pdfUrl: publicPdfPath(
-      '/documents/Tahmid_Hasan_Sakib_Research_Simulation_Resume.pdf',
-    ),
-    downloadLabel: 'Download research and simulation resume',
-    format: 'PDF',
-  },
-]
+// The exact owner-approved PDF is served from this site's documents directory.
+export const resumeDocument: PublicDocument = {
+  title: 'Engineering resume',
+  description:
+    'A consolidated overview of embedded systems, robotics, AI, computer vision, hardware-software integration, and engineering validation.',
+  pdfUrl: publicPdfPath('/documents/Tahmid_Hasan_Sakib_Resume.pdf'),
+  downloadLabel: 'Download Resume (PDF)',
+  format: 'PDF',
+}
 
 export { researchProjects } from './researchProjects'
 
@@ -266,7 +208,17 @@ export const interests = [
 export const skills = [
   {
     area: 'Programming & development',
-    items: ['Python', 'C++', 'C', 'Java', 'MATLAB', 'Git', 'Docker', 'LaTeX'],
+    items: [
+      'Python',
+      'C++',
+      'C',
+      'Java',
+      'MATLAB',
+      'Verilog HDL',
+      'Git',
+      'Docker',
+      'LaTeX',
+    ],
   },
   {
     area: 'Machine learning & vision',
@@ -311,6 +263,7 @@ export const skills = [
       'Circuits',
       'Schematic reading',
       'Cadence VLSI',
+      'Digital logic & RTL simulation',
       'LTspice',
       'Sensor interfaces',
     ],
@@ -495,6 +448,6 @@ export const navigation = [
   { to: '/research', label: 'Research' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
-  { to: '/cv', label: 'CV / Resume' },
+  { to: '/cv', label: 'Resume' },
   { to: '/contact', label: 'Contact' },
 ]

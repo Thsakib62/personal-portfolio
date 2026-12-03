@@ -72,12 +72,12 @@ test('all routes load directly without horizontal overflow or inaccessible conte
   page,
 }) => {
   for (const [route, title] of [
-    ['/research', 'Building trust into autonomy.'],
-    ['/projects', 'Ideas, made tangible.'],
+    ['/research', 'Autonomous Systems Research'],
+    ['/projects', 'Engineering Projects & Case Studies'],
     ['/projects/redap', 'REDAP'],
-    ['/experience', 'A foundation for what’s next.'],
-    ['/cv', 'The fuller picture.'],
-    ['/contact', 'A conversation can start something.'],
+    ['/experience', 'Professional Experience'],
+    ['/cv', 'Resume'],
+    ['/contact', 'Contact'],
     ['/unknown', 'A path yet to be explored.'],
   ]) {
     await page.goto(route)
@@ -94,7 +94,7 @@ test('all routes load directly without horizontal overflow or inaccessible conte
   }
   await page.goto('/cv')
   await expect(page.getByText('In preparation')).toHaveCount(0)
-  await expect(page.locator('.document-card a[download]')).toHaveCount(6)
+  await expect(page.locator('a[download]')).toHaveCount(1)
   await page.goto('/contact')
   await expect(
     page.locator('main a[href="mailto:tsakib42@tntech.edu"]'),

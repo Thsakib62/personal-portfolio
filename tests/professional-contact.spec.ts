@@ -71,7 +71,7 @@ test('homepage and shared navigation lead to professional contact', async ({
       .getByRole('link', { name: 'Explore research' }),
   ).toHaveAttribute('href', '/research')
   await expect(
-    page.locator('.hero-buttons').getByRole('link', { name: 'CV / Resume' }),
+    page.locator('.hero-buttons').getByRole('link', { name: 'Resume' }),
   ).toHaveAttribute('href', '/cv')
   await page
     .locator('.hero-buttons')
@@ -104,7 +104,9 @@ test('homepage and shared navigation lead to professional contact', async ({
     ).toBeVisible()
   }
   await page.goto('/cv')
-  await expect(page.locator('.document-card')).toHaveCount(6)
+  await expect(
+    page.getByRole('heading', { name: 'Engineering resume' }),
+  ).toBeVisible()
   await expect(page.getByText('In preparation')).toHaveCount(0)
-  await expect(page.locator('.document-card a[download]')).toHaveCount(6)
+  await expect(page.locator('a[download]')).toHaveCount(1)
 })

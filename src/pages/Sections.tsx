@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  ArrowDownToLine,
   GraduationCap,
   BriefcaseBusiness,
   Mail,
@@ -7,7 +8,7 @@ import {
 import { Link } from 'react-router-dom'
 import {
   achievements,
-  cvDocumentCategories,
+  resumeDocument,
   education,
   experience,
   mentoring,
@@ -15,14 +16,13 @@ import {
   skills,
 } from '../data/portfolio'
 import { PageIntro, SectionHeading, Tag } from '../components/ui'
-import { DocumentCard } from '../components/DocumentCard'
 
 export function Experience() {
   return (
     <div className="container page-content">
       <PageIntro
         eyebrow="Experience & education"
-        title="A foundation for what’s next."
+        title="Professional Experience"
       >
         Research practice, embedded engineering, software foundations, and
         leadership.
@@ -149,16 +149,62 @@ export function Experience() {
 export function CV() {
   return (
     <div className="container page-content">
-      <PageIntro eyebrow="CV / Resume" title="The fuller picture.">
-        Download an academic CV or a resume focused on your area of interest.
-        Each version presents the same professional history for a different
-        audience.
+      <PageIntro eyebrow="Professional background" title="Resume">
+        {resumeDocument.description}
       </PageIntro>
-      <div className="document-grid">
-        {cvDocumentCategories.map((item) => (
-          <DocumentCard document={item} key={item.title} />
-        ))}
-      </div>
+      <section className="resume-panel" aria-labelledby="resume-heading">
+        <div className="resume-panel-heading">
+          <div>
+            <p className="eyebrow">Two-page PDF</p>
+            <h2 id="resume-heading">Engineering resume</h2>
+            <p>
+              Preview the PDF on larger screens, open it in your browser, or
+              download a copy.
+            </p>
+          </div>
+          <div className="resume-actions">
+            <a
+              className="button button-primary"
+              href={resumeDocument.pdfUrl}
+              download
+            >
+              <ArrowDownToLine size={17} aria-hidden="true" />
+              {resumeDocument.downloadLabel}
+            </a>
+            <a
+              className="button button-secondary"
+              href={resumeDocument.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF <span className="sr-only">in a new tab</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="tags resume-tags" aria-label="Areas of experience">
+          {[
+            'Embedded Systems',
+            'Robotics',
+            'AI & Computer Vision',
+            'Hardware & Validation',
+          ].map((area) => (
+            <Tag key={area}>{area}</Tag>
+          ))}
+        </div>
+        <div className="resume-viewer-shell">
+          <iframe
+            className="resume-viewer"
+            src={resumeDocument.pdfUrl}
+            title="Preview of Tahmid Hasan Sakib's engineering resume PDF"
+            loading="lazy"
+          />
+        </div>
+        <p className="resume-mobile-note">
+          For comfortable reading on a smaller screen, use Open PDF. The
+          download is also available above.
+        </p>
+      </section>
       <Link className="text-link" to="/experience">
         Explore education & experience
         <ArrowUpRight size={17} />
@@ -169,7 +215,7 @@ export function CV() {
 export function Contact() {
   return (
     <div className="container page-content contact-page">
-      <PageIntro eyebrow="Contact" title="A conversation can start something.">
+      <PageIntro eyebrow="Contact" title="Contact">
         Connect about research collaboration, embedded systems and robotics,
         computer vision and AI engineering, cyber-physical and autonomous
         systems research, or relevant engineering opportunities.

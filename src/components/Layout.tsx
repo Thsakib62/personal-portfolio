@@ -138,7 +138,7 @@ export function Layout() {
         <div className="footer-right">
           <nav aria-label="Footer navigation">
             <Link to="/research">Research</Link>
-            <Link to="/cv">CV / Resume</Link>
+            <Link to="/cv">Resume</Link>
             <Link to="/contact">
               Contact
               <ArrowUpRight size={14} />

@@ -71,7 +71,7 @@ export const researchProjects: Project[] = [
       ],
     },
     resources:
-      'CVPR 2027 registration is complete; full REDAP manuscript submission is pending. The manuscript and later physical demonstrations are separate evidence contexts; no private manuscript is hosted here.',
+      'REDAP is submitted and under review at CVPR 2027. The manuscript and later physical demonstrations are separate evidence contexts; no private manuscript is hosted here.',
     publicationIds: ['redap-manuscript'],
     media: [
       { type: 'image', label: 'Setup and restoration figures reserved' },

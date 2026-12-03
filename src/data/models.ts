@@ -85,7 +85,6 @@ export type PublicationCategory =
   | 'Published conference papers'
   | 'Conference extended abstract / poster'
   | 'Manuscript under review'
-  | 'Registered / in preparation'
 
 export interface Publication {
   id: string

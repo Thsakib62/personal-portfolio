@@ -15,7 +15,6 @@ const categories: PublicationCategory[] = [
   'Published conference papers',
   'Conference extended abstract / poster',
   'Manuscript under review',
-  'Registered / in preparation',
 ]
 
 export function Research() {

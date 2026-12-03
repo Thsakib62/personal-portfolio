@@ -178,7 +178,7 @@ test('transcript-backed coursework is grouped, keyboard accessible, and keeps de
   })
 })
 
-test('research entries keep accepted, published, poster, review, and registration states distinct', async ({
+test('research entries keep published, poster, and review states distinct', async ({
   page,
 }, testInfo) => {
   await page.goto('/research')
@@ -209,11 +209,9 @@ test('research entries keep accepted, published, poster, review, and registratio
     'Submitted and under review, IEEE VTC 2027-Spring',
   )
   const redap = page.locator('#redap-manuscript')
-  await expect(redap).toContainText('Registered / in preparation')
-  await expect(redap).toContainText(
-    'CVPR 2027 registered; full submission pending',
-  )
-  await expect(redap).not.toContainText('under review')
+  await expect(redap).toContainText('Manuscript under review')
+  await expect(redap).toContainText('Submitted and under review, CVPR 2027')
+  await expect(redap).not.toContainText('full submission pending')
   await expect(page.locator('a[href$=".pdf"], a[download]')).toHaveCount(0)
   for (const id of ['satc-2026', 'milcom-2025', 'acmi-2021']) {
     await expect(page.locator(`#${id}`)).toContainText(
@@ -235,11 +233,14 @@ test('research entries keep accepted, published, poster, review, and registratio
   await expect(page.locator('.publication-entry')).toHaveCount(1)
   await expect(access).toBeVisible()
   await page.getByLabel('Category').selectOption('Manuscript under review')
-  await expect(page.locator('.publication-entry')).toHaveCount(1)
+  await expect(page.locator('.publication-entry')).toHaveCount(2)
   await expect(pulse).toBeVisible()
-  await page.getByLabel('Category').selectOption('Registered / in preparation')
-  await expect(page.locator('.publication-entry')).toHaveCount(1)
   await expect(redap).toBeVisible()
+  await expect(
+    page.getByLabel('Category').locator('option', {
+      hasText: 'Registered / in preparation',
+    }),
+  ).toHaveCount(0)
   await page.getByLabel('Category').selectOption('All')
 
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

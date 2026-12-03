@@ -8,7 +8,7 @@ This portfolio separates supported facts from provisional wording. Review the su
 - [ ] Review the final IEEE Access publisher citation for volume, issue, final pages, and precise publication date before adding them. The publisher-deposited record currently gives the DOI and year but no final volume or page range.
 - [x] Publisher-deposited DOI records confirm titles, authors, venues, and links for SATC 2026, MILCOM 2025, and ACMI 2021. The existing DOI links are retained.
 - [ ] Reconcile the MECC 2025 Zenodo extended-abstract/poster record with a formal proceedings citation and page range before claiming indexed proceedings publication. The poster presentation is owner-confirmed.
-- [ ] Confirm REDAP full CVPR 2027 submission before any public "submitted" or "under review" label. The registered manuscript and the PULSE manuscript remain private.
+- [x] Owner confirmed REDAP's full CVPR 2027 submission. REDAP and PULSE are manuscripts under review; neither private manuscript is hosted here.
 - [ ] Add page ranges, volume/issue where applicable, and publisher-exported BibTeX if the generated minimal citations need replacement.
 - [ ] Review copyright and permissions before linking to or hosting papers, slides, posters, or manuscript PDFs.
 
@@ -41,11 +41,11 @@ This portfolio separates supported facts from provisional wording. Review the su
 
 ## Links and documents
 
-- [x] Owner supplied and authorized institutional and personal professional email addresses, plus GitHub, LinkedIn, Google Scholar, ORCID, and Kaggle links. The Contact page presents both email addresses by purpose; the shared footer retains the institutional address.
+- [x] Owner supplied and authorized institutional and personal professional email addresses, plus GitHub, LinkedIn, Google Scholar, ORCID, and Kaggle links. The Contact page and shared footer present both email addresses by purpose.
 - [x] Owner approved the exact finalized two-page engineering resume PDF for public distribution. The source and public copy must retain SHA-256 `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457`. The six earlier public CV/resume PDFs are removed from new builds; private archives remain untouched.
 - [ ] Verify the new `/documents/Tahmid_Hasan_Sakib_Resume.pdf` URL, MIME type, download behavior, checksum, native preview, and keyboard/accessibility behavior on a newly authorized Cloudflare preview. Existing historical deployments may still serve the earlier six PDF paths.
 - [x] The finalized PDF includes owner-approved contact information. The Contact page now lists the separately authorized personal email; the phone number remains confined to the unchanged PDF.
-- [ ] Reconcile the resume's REDAP "under review" line with completed full-submission confirmation. The website retains "registered; full submission pending" until verified. IEEE Access's DOI and document link are verified; final volume/issue/pages and exact publication date still require publisher citation review.
+- [x] Reconcile REDAP's under-review status with the owner's explicit full-submission confirmation. IEEE Access's DOI and document link are verified; final volume/issue/pages and exact publication date still require publisher citation review.
 - [ ] Perform a human screen-reader check of PDF reading order and links if required for final accessibility signoff. Tagged PDFs and selectable text do not establish PDF/UA compliance.
 - [ ] Verify any future lab/institution profile or personal domain link before adding it.
 - [ ] Provide approved repository and demo links. There are no guessed URLs in the site.

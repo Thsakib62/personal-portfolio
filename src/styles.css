@@ -17,6 +17,11 @@
   --accent: #2462a8;
   --soft: #edf3fa;
   --hero-card: #e6edf1;
+  --type-body: 1rem;
+  --type-secondary: 0.9375rem;
+  --type-meta: 0.875rem;
+  --type-label: 0.8125rem;
+  --type-small: 0.75rem;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -99,12 +104,12 @@ main:focus {
   color: var(--muted);
 }
 .small {
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .eyebrow {
   font-family: 'Courier New', monospace;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: var(--type-label);
   line-height: 1.6;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -128,10 +133,10 @@ main:focus {
   color: var(--muted);
   max-width: 640px;
   margin-top: 17px;
-  font-size: 0.95rem;
+  font-size: var(--type-body);
 }
 .text-link {
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 600;
   display: inline-flex;
   gap: 10px;
@@ -155,7 +160,7 @@ main:focus {
   justify-content: center;
   gap: 22px;
   padding: 15px 22px;
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 600;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -178,7 +183,7 @@ main:focus {
 }
 .tag {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: var(--type-label);
   line-height: 1.5;
   padding: 5px 9px;
   border: 1px solid var(--line);
@@ -228,7 +233,7 @@ main:focus {
 }
 .wordmark-caption {
   letter-spacing: 0.1em;
-  font-size: 0.48rem;
+  font-size: var(--type-label);
   font-weight: 600;
   max-width: 90px;
   line-height: 1.7;
@@ -241,7 +246,7 @@ main:focus {
   margin-left: auto;
 }
 .desktop-nav a {
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   color: var(--muted);
   padding: 37px 0;
   position: relative;
@@ -324,7 +329,7 @@ main:focus {
   color: var(--accent);
 }
 .hero-summary {
-  font-size: 0.9rem;
+  font-size: var(--type-body);
   color: var(--muted);
   max-width: 510px;
   margin-top: 18px;
@@ -341,7 +346,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.73rem;
+  font-size: var(--type-label);
   padding: 12px 0;
   margin-left: 2px;
 }
@@ -360,7 +365,7 @@ main:focus {
   background: var(--accent);
 }
 .hero-affiliation strong {
-  font-size: 0.65rem;
+  font-size: var(--type-meta);
   font-weight: 600;
   display: block;
   line-height: 1.6;
@@ -368,7 +373,7 @@ main:focus {
 .hero-affiliation div > span {
   display: block;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: var(--type-meta);
   margin-top: 4px;
 }
 .hero-profile {
@@ -409,11 +414,11 @@ main:focus {
   border-radius: 50%;
 }
 .profile-note strong {
-  font-size: 0.78rem;
+  font-size: var(--type-meta);
   font-weight: 500;
 }
 .profile-note p {
-  font-size: 0.65rem;
+  font-size: var(--type-secondary);
   color: var(--ink);
   margin-top: 4px;
 }
@@ -427,7 +432,7 @@ main:focus {
   align-items: center;
   gap: 9px;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: var(--type-label);
   margin-top: 18px;
   padding: 8px 0;
   width: fit-content;
@@ -446,13 +451,13 @@ main:focus {
 }
 .focus-strip span:first-child {
   font:
-    9px 'Courier New',
+    var(--type-label) 'Courier New',
     monospace;
   letter-spacing: 0.14em;
   color: var(--muted);
 }
 .focus-strip p {
-  font-size: 0.83rem;
+  font-size: var(--type-meta);
   letter-spacing: 0.015em;
 }
 .strip-plus {
@@ -477,7 +482,7 @@ main:focus {
   color: var(--ink);
 }
 .about-copy p {
-  font-size: 0.97rem;
+  font-size: var(--type-body);
   margin-bottom: 20px;
   color: var(--muted);
 }
@@ -505,7 +510,7 @@ main:focus {
 }
 .interest-top > span {
   font:
-    10px 'Courier New',
+    var(--type-label) 'Courier New',
     monospace;
   color: var(--muted);
 }
@@ -513,7 +518,7 @@ main:focus {
   margin-bottom: 12px;
 }
 .interest-card p {
-  font-size: 0.95rem;
+  font-size: var(--type-body);
   color: var(--muted);
   max-width: 310px;
 }
@@ -605,7 +610,7 @@ main:focus {
   left: 18px;
   top: 16px;
   font:
-    8px 'Courier New',
+    var(--type-small) 'Courier New',
     monospace;
   letter-spacing: 0.1em;
 }
@@ -616,7 +621,7 @@ main:focus {
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 0.57rem;
+  font-size: var(--type-label);
 }
 .project-body {
   padding: 26px 23px 24px;
@@ -629,7 +634,7 @@ main:focus {
 }
 .card-kicker {
   font:
-    9px 'Courier New',
+    var(--type-label) 'Courier New',
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -650,17 +655,17 @@ main:focus {
   color: var(--accent);
 }
 .project-subtitle {
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   line-height: 1.6;
   margin-top: 9px;
 }
 .project-description {
-  font-size: 0.94rem;
+  font-size: var(--type-body);
   margin-top: 12px;
   margin-bottom: 21px;
 }
 .section-footnote {
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   color: var(--muted);
   margin-top: 20px;
 }
@@ -680,7 +685,7 @@ main:focus {
 }
 .publication-year {
   font:
-    12px 'Courier New',
+    var(--type-meta) 'Courier New',
     monospace;
   padding-top: 2px;
   color: var(--muted);
@@ -693,7 +698,7 @@ main:focus {
   font-size: 1rem;
 }
 .publication-entry p.muted {
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   margin-top: 8px;
   max-width: 680px;
 }
@@ -701,7 +706,7 @@ main:focus {
   margin-left: auto;
   white-space: nowrap;
   display: block;
-  font-size: 0.74rem;
+  font-size: var(--type-label);
   border: 1px solid var(--line);
   padding: 5px 9px;
   border-radius: 3px;
@@ -722,11 +727,11 @@ main:focus {
   margin-bottom: 10px;
 }
 .education-card > p:not(.card-kicker) {
-  font-size: 0.91rem;
+  font-size: var(--type-secondary);
   margin-bottom: 7px;
 }
 .education-card > span {
-  font-size: 0.85rem;
+  font-size: var(--type-meta);
 }
 .toolbox {
   margin-top: 40px;
@@ -737,7 +742,7 @@ main:focus {
   padding-top: 25px;
 }
 .toolbox .eyebrow {
-  font-size: 0.6rem;
+  font-size: var(--type-label);
   white-space: nowrap;
 }
 .earlier-work {
@@ -750,14 +755,14 @@ main:focus {
   padding-top: 26px;
 }
 .earlier-work p {
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   color: var(--muted);
 }
 .earlier-work strong {
   display: block;
   color: var(--ink);
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: var(--type-meta);
   margin-bottom: 4px;
 }
 .contact-cta {
@@ -773,14 +778,14 @@ main:focus {
 }
 .contact-cta .eyebrow {
   color: #a8c9ed;
-  font-size: 0.6rem;
+  font-size: var(--type-label);
 }
 .contact-cta h2 {
   font-size: 2.4rem;
   margin-block: 13px;
 }
 .contact-cta p:not(.eyebrow) {
-  font-size: 0.95rem;
+  font-size: var(--type-body);
   color: #b9c9d9;
 }
 .button-light {
@@ -807,13 +812,13 @@ main:focus {
   color: var(--accent);
 }
 .site-footer p {
-  font-size: 0.81rem;
+  font-size: var(--type-meta);
   color: var(--muted);
   margin-top: 10px;
 }
 .footer-email {
   display: inline-block;
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 600;
   color: var(--accent);
   overflow-wrap: anywhere;
@@ -827,7 +832,7 @@ main:focus {
 .footer-contact span {
   display: block;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-label);
   margin-bottom: 3px;
 }
 .footer-email:hover {
@@ -841,7 +846,7 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 25px;
-  font-size: 0.82rem;
+  font-size: var(--type-meta);
 }
 .footer-right nav a {
   display: flex;
@@ -894,7 +899,7 @@ main:focus {
   margin-bottom: 8px;
 }
 .notice p {
-  font-size: 0.91rem;
+  font-size: var(--type-secondary);
   color: var(--muted);
   max-width: 800px;
 }
@@ -930,7 +935,7 @@ main:focus {
   margin-top: 5px;
 }
 .timeline p {
-  font-size: 0.97rem;
+  font-size: var(--type-body);
   margin-top: 9px;
 }
 .timeline h3 {
@@ -941,11 +946,11 @@ main:focus {
 }
 .timeline .card-kicker {
   margin-top: 0;
-  font-size: 0.72rem;
+  font-size: var(--type-label);
 }
 .responsibility-list {
   color: var(--muted);
-  font-size: 0.96rem;
+  font-size: var(--type-body);
   line-height: 1.65;
   padding-left: 22px;
   margin: 16px 0 0;
@@ -961,7 +966,7 @@ main:focus {
 }
 .engineering-work p.muted,
 .affiliation-list li {
-  font-size: 0.96rem;
+  font-size: var(--type-body);
   line-height: 1.65;
 }
 .engineering-work p.muted {
@@ -997,7 +1002,7 @@ main:focus {
 .coursework-details summary span {
   margin-left: 12px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 400;
 }
 .coursework-details summary:focus-visible {
@@ -1011,14 +1016,14 @@ main:focus {
   padding: 8px 0 16px;
 }
 .coursework-groups h4 {
-  font-size: 0.92rem;
+  font-size: var(--type-secondary);
 }
 .coursework-groups ul {
   margin: 10px 0 0;
   padding-left: 20px;
   color: var(--muted);
   line-height: 1.6;
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
 }
 .coursework-groups li {
   margin: 5px 0;
@@ -1030,7 +1035,7 @@ main:focus {
 .achievement-list li {
   padding: 20px 0;
   border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
 }
 .resume-panel {
   border: 1px solid var(--line);
@@ -1053,7 +1058,7 @@ main:focus {
 .resume-panel-heading p:not(.eyebrow) {
   color: var(--muted);
   margin-top: 10px;
-  font-size: 0.96rem;
+  font-size: var(--type-body);
 }
 .resume-actions {
   display: flex;
@@ -1088,7 +1093,7 @@ main:focus {
   .resume-mobile-note {
     display: block;
     color: var(--muted);
-    font-size: 0.91rem;
+    font-size: var(--type-secondary);
     line-height: 1.6;
   }
 }
@@ -1110,7 +1115,7 @@ main:focus {
 }
 .contact-panel > p {
   margin-top: 12px;
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   color: var(--muted);
 }
 .contact-panel > .eyebrow {
@@ -1127,11 +1132,11 @@ main:focus {
   min-width: 0;
 }
 .contact-email-list h3 {
-  font-size: 0.95rem;
+  font-size: var(--type-body);
 }
 .contact-email-list p {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   margin-top: 5px;
 }
 .contact-email {
@@ -1176,13 +1181,13 @@ main:focus {
   display: block;
 }
 .contact-profile-link strong {
-  font-size: 0.94rem;
+  font-size: var(--type-body);
   font-weight: 600;
 }
 .contact-profile-link small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   line-height: 1.5;
 }
 .contact-profile-link:hover {
@@ -1238,7 +1243,7 @@ main:focus {
     font-size: 4rem;
   }
   .hero-summary {
-    font-size: 0.95rem;
+    font-size: var(--type-body);
   }
   .about-grid {
     gap: 55px;
@@ -1270,7 +1275,7 @@ main:focus {
     align-items: center;
     padding: 13px 8px;
     border-top: 1px solid var(--line);
-    font-size: 0.94rem;
+    font-size: var(--type-body);
   }
   .mobile-nav a.active {
     color: var(--accent);
@@ -1288,7 +1293,7 @@ main:focus {
     gap: 16px;
   }
   .desktop-nav a {
-    font-size: 0.78rem;
+    font-size: var(--type-meta);
     padding: 30px 0;
   }
   .desktop-nav a.active:after {
@@ -1320,20 +1325,20 @@ main:focus {
     gap: 8px;
   }
   .profile-note strong {
-    font-size: 0.67rem;
+    font-size: var(--type-meta);
   }
   .profile-note p {
-    font-size: 0.56rem;
+    font-size: var(--type-secondary);
   }
   .note-icon {
     width: 30px;
     height: 30px;
   }
   .hero-affiliation strong {
-    font-size: 0.57rem;
+    font-size: var(--type-meta);
   }
   .hero-affiliation div > span {
-    font-size: 0.57rem;
+    font-size: var(--type-meta);
   }
   .section {
     padding-block: 65px;
@@ -1367,7 +1372,7 @@ main:focus {
   }
   .section-heading > .text-link {
     margin-top: 8px;
-    font-size: 0.85rem;
+    font-size: var(--type-meta);
   }
   .education-grid {
     gap: 25px;
@@ -1423,14 +1428,14 @@ main:focus {
     margin-top: 21px;
   }
   .hero-eyebrow {
-    font-size: 0.57rem;
+    font-size: var(--type-label);
   }
   .hero-statement {
     font-size: 1.45rem;
     margin-top: 24px;
   }
   .hero-summary {
-    font-size: 0.97rem;
+    font-size: var(--type-body);
     max-width: 440px;
   }
   .hero-buttons {
@@ -1438,23 +1443,23 @@ main:focus {
     gap: 10px;
   }
   .hero-buttons .button {
-    padding: 13px 15px;
-    font-size: 0.86rem;
-    gap: 16px;
+    padding: 13px 12px;
+    font-size: var(--type-meta);
+    gap: 8px;
   }
   .hero-buttons .cv-link {
     width: auto;
     flex-basis: 100%;
-    font-size: 0.85rem;
+    font-size: var(--type-meta);
   }
   .hero-affiliation {
     margin-top: 20px;
   }
   .hero-affiliation strong {
-    font-size: 0.61rem;
+    font-size: var(--type-meta);
   }
   .hero-affiliation div > span {
-    font-size: 0.62rem;
+    font-size: var(--type-meta);
   }
   .hero-profile {
     max-width: none;
@@ -1468,10 +1473,10 @@ main:focus {
     padding-block: 16px;
   }
   .profile-note strong {
-    font-size: 0.76rem;
+    font-size: var(--type-label);
   }
   .profile-note p {
-    font-size: 0.65rem;
+    font-size: var(--type-secondary);
   }
   .note-icon {
     width: 36px;
@@ -1479,7 +1484,7 @@ main:focus {
   }
   .scroll-cue {
     margin-top: 0;
-    font-size: 0.62rem;
+    font-size: var(--type-label);
   }
   .focus-strip {
     margin-top: 10px;
@@ -1492,14 +1497,14 @@ main:focus {
   }
   .focus-strip span:first-child {
     grid-column: 1/-1;
-    font-size: 8px;
+    font-size: var(--type-label);
     margin-bottom: 3px;
   }
   .strip-plus {
     display: none;
   }
   .focus-strip p {
-    font-size: 0.81rem;
+    font-size: var(--type-meta);
   }
   .focus-strip p:last-child {
     grid-column: auto;
@@ -1525,7 +1530,7 @@ main:focus {
     margin-top: 12px;
   }
   .section-intro {
-    font-size: 0.95rem;
+    font-size: var(--type-body);
   }
   .interest-grid {
     grid-template-columns: 1fr;
@@ -1564,7 +1569,7 @@ main:focus {
   }
   .publication-year {
     min-width: 0;
-    font-size: 10px;
+    font-size: var(--type-meta);
   }
   .publication-entry > div {
     flex: 1;
@@ -1577,13 +1582,13 @@ main:focus {
     font-size: 1rem;
   }
   .publication-entry .card-kicker {
-    font-size: 8px;
+    font-size: var(--type-label);
   }
   .publication-entry p.muted {
-    font-size: 0.88rem;
+    font-size: var(--type-secondary);
   }
   .draft-label {
-    font-size: 0.7rem;
+    font-size: var(--type-label);
   }
   .education-grid {
     grid-template-columns: 1fr;
@@ -1601,7 +1606,7 @@ main:focus {
   }
   .earlier-work .text-link {
     margin-top: 20px;
-    font-size: 0.87rem;
+    font-size: var(--type-meta);
   }
   .contact-cta {
     padding: 30px 25px;
@@ -1642,10 +1647,10 @@ main:focus {
     gap: 12px;
   }
   .notice h2 {
-    font-size: 0.9rem;
+    font-size: var(--type-secondary);
   }
   .notice p {
-    font-size: 0.9rem;
+    font-size: var(--type-secondary);
   }
   .two-columns {
     grid-template-columns: 1fr;
@@ -1663,10 +1668,10 @@ main:focus {
     font-size: 1.1rem;
   }
   .timeline p {
-    font-size: 0.95rem;
+    font-size: var(--type-body);
   }
   .timeline .card-kicker {
-    font-size: 0.7rem;
+    font-size: var(--type-label);
   }
   .contact-panel {
     padding: 28px;
@@ -1714,7 +1719,7 @@ main:focus {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
   color: var(--muted);
 }
 .experience-preview strong {
@@ -1759,12 +1764,12 @@ main:focus {
 }
 .theme-grid p {
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: var(--type-body);
 }
 .research-project-link {
   margin-top: 28px;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: var(--type-body);
 }
 .research-project-link a {
   color: var(--accent);
@@ -1783,7 +1788,7 @@ main:focus {
   gap: 8px;
   min-width: 0;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   font-weight: 600;
 }
 .search-control {
@@ -1805,7 +1810,7 @@ main:focus {
   color: var(--ink);
   outline: none;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--type-secondary);
 }
 .search-control:focus-within,
 .select-field select:focus-visible {
@@ -1820,7 +1825,7 @@ main:focus {
 .result-count {
   margin: 17px 0 23px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .publication-group {
   margin: 34px 0 48px;
@@ -1838,12 +1843,12 @@ main:focus {
 .group-heading span {
   color: var(--accent);
   font:
-    600 0.7rem 'Courier New',
+    600 var(--type-label) 'Courier New',
     monospace;
 }
 .year-heading {
   font:
-    600 0.7rem 'Courier New',
+    600 var(--type-label) 'Courier New',
     monospace;
   color: var(--accent);
   letter-spacing: 0.1em;
@@ -1853,12 +1858,12 @@ main:focus {
   padding: 25px;
   color: var(--muted);
   background: var(--surface);
-  font-size: 0.94rem;
+  font-size: var(--type-body);
 }
 .publication-entry .text-link,
 .cite-button {
   margin-top: 13px;
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
 }
 .cite-button {
   display: inline-flex;
@@ -1884,7 +1889,7 @@ main:focus {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 3px;
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   transition: transform 0.2s;
 }
 .filter-chips button:hover {
@@ -1900,7 +1905,7 @@ main:focus {
   margin-top: 12px;
   max-width: 720px;
   color: var(--accent);
-  font-size: 0.75rem !important;
+  font-size: var(--type-label) !important;
 }
 .achievement-list li {
   display: flex;
@@ -1922,7 +1927,7 @@ main:focus {
   gap: 13px;
   padding-top: 38px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .breadcrumb a {
   display: inline-flex;
@@ -1945,7 +1950,7 @@ main:focus {
 .case-hero > p:not(.eyebrow) {
   max-width: 730px;
   color: var(--muted);
-  font-size: 0.97rem;
+  font-size: var(--type-body);
 }
 .case-hero .case-subtitle {
   color: var(--ink) !important;
@@ -1967,7 +1972,7 @@ main:focus {
   display: grid;
   gap: 13px;
   padding: 36px 0;
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .case-nav .eyebrow {
   margin-bottom: 10px;
@@ -2038,19 +2043,19 @@ main:focus {
   padding: 10px 14px;
   background: var(--surface);
   color: var(--accent);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 600;
 }
 .research-figure figcaption {
   margin-top: 12px;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: var(--type-body);
   line-height: 1.6;
 }
 .case-section .research-figure-note {
   margin-top: 7px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .research-viewer {
   width: min(96vw, 1600px);
@@ -2111,7 +2116,7 @@ main:focus {
 .research-viewer-controls span {
   min-width: 48px;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: var(--type-label);
   font-variant-numeric: tabular-nums;
 }
 .research-viewer-stage {
@@ -2133,7 +2138,7 @@ main:focus {
 .research-viewer-hint {
   padding-inline: 18px;
   color: var(--ink);
-  font-size: 0.77rem;
+  font-size: var(--type-label);
   line-height: 1.45;
 }
 .research-viewer-caption {
@@ -2157,7 +2162,7 @@ main:focus {
 }
 .evidence-card dt {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   line-height: 1.4;
 }
 .evidence-card dd {
@@ -2176,7 +2181,7 @@ main:focus {
   display: block;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 400;
   line-height: 1.5;
 }
@@ -2197,7 +2202,7 @@ main:focus {
   background: var(--surface);
   border: 1px dashed var(--line);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
 }
 .media-placeholder svg {
   color: var(--accent);

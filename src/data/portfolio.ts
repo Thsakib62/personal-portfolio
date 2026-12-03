@@ -223,6 +223,7 @@ export const skills = [
       'Bash',
       'SSH',
       'Git',
+      'GitHub',
       'Docker',
       'LaTeX',
     ],
@@ -232,7 +233,7 @@ export const skills = [
     items: [
       'PyTorch',
       'TensorFlow / Keras',
-      'YOLO',
+      'YOLOv5 / YOLOv8',
       'OpenCV',
       'scikit-learn',
       'NumPy',
@@ -240,6 +241,8 @@ export const skills = [
       'Adversarial ML',
       'CUDA',
       'TensorRT',
+      'Object detection & image processing',
+      'Sensor fusion',
     ],
   },
   {
@@ -248,12 +251,14 @@ export const skills = [
       'ROS 2',
       'SROS2',
       'Embedded Linux',
-      'NVIDIA Jetson',
+      'NVIDIA Jetson TX2 / AGX Orin / Orin Nano',
       'QCar1 / QCar2',
       'Camera & LiDAR integration',
+      'RealSense & CSI cameras',
       'Arduino / AVR',
-      'UART / I2C / SPI / GPIO / PWM',
+      'UART / I2C / SPI / GPIO / PWM / Ethernet',
       'RViz',
+      'Ubuntu',
     ],
   },
   {
@@ -263,6 +268,7 @@ export const skills = [
       'CARLA',
       'Hardware-in-the-loop',
       'Experimental protocols',
+      'Test protocols & technical documentation',
       'Benchmarking',
       'Root-cause analysis',
       'Software testing & debugging',
@@ -276,7 +282,9 @@ export const skills = [
       'Circuits',
       'PCB schematic reading',
       'Cadence VLSI',
+      'RTL design',
       'Digital logic',
+      'Circuit analysis',
       'Verilog RTL simulation & testbenches',
       'LTspice',
       'Sensor interfaces',
@@ -374,8 +382,8 @@ export const publications: Publication[] = [
     title:
       'REDAP: Real-Time Edge Defense Against Patch Attacks in Autonomous Driving',
     year: 2027,
-    category: 'Registered / in preparation',
-    status: 'CVPR 2027 registered; full submission pending',
+    category: 'Manuscript under review',
+    status: 'Submitted and under review, CVPR 2027',
     authors:
       'Abhijeet Solanki, Tahmid Hasan Sakib, Syed Rafay Hasan, Terry Guo, Syed Ali Asad Rizvi',
     venueContext:
@@ -560,6 +568,12 @@ export const selectedEngineeringWork = [
     period: '2026',
     description:
       'Implemented and simulated Verilog RTL for a five-stage processor with ALU, register file, pipeline registers, hazard handling, and forwarding. Used Icarus Verilog testbenches for arithmetic, load/store, and branch behavior.',
+  },
+  {
+    title: 'Digital VLSI and microprocessor systems',
+    period: 'Graduate coursework, 2024–2025',
+    description:
+      'Coursework in digital VLSI and microprocessor systems included Cadence EDA digital-logic design and simulation, microprocessor programming, and hardware interfacing.',
   },
 ]
 export const mentoring = {

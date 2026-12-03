@@ -422,10 +422,6 @@ main:focus {
   color: var(--ink);
   margin-top: 4px;
 }
-.profile-note > svg {
-  margin-left: auto;
-  color: var(--accent);
-}
 .scroll-cue {
   grid-column: 1/-1;
   display: flex;
@@ -952,9 +948,13 @@ main:focus {
   color: var(--muted);
   font-size: var(--type-body);
   line-height: 1.65;
-  padding-left: 22px;
+  list-style: disc outside;
+  padding-inline-start: 0;
   margin: 16px 0 0;
   max-width: 850px;
+}
+.responsibility-list li::marker {
+  color: var(--accent);
 }
 .responsibility-list li + li {
   margin-top: 10px;

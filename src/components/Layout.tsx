@@ -127,13 +127,29 @@ export function Layout() {
             {profile.name}
             <span>.</span>
           </Link>
-          <p>Research with purpose. Engineering with care.</p>
-          <a
-            className="footer-email"
-            href={`mailto:${professionalContact.email}`}
-          >
-            {professionalContact.email}
-          </a>
+          <p>Autonomous systems research and engineering.</p>
+          <div className="footer-contact">
+            <div>
+              <span>Professional inquiries</span>
+              <a
+                className="footer-email"
+                href={`mailto:${professionalContact.personalEmail}`}
+                aria-label={`Professional email: ${professionalContact.personalEmail}`}
+              >
+                {professionalContact.personalEmail}
+              </a>
+            </div>
+            <div>
+              <span>Academic correspondence</span>
+              <a
+                className="footer-email"
+                href={`mailto:${professionalContact.email}`}
+                aria-label={`Academic email: ${professionalContact.email}`}
+              >
+                {professionalContact.email}
+              </a>
+            </div>
+          </div>
         </div>
         <div className="footer-right">
           <nav aria-label="Footer navigation">

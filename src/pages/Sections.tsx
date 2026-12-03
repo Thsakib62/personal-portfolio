@@ -10,9 +10,13 @@ import {
   achievements,
   resumeDocument,
   education,
-  experience,
+  graduateResearchExperience,
+  industryExperience,
+  leadership,
   mentoring,
+  professionalAffiliations,
   professionalContact,
+  selectedEngineeringWork,
   skills,
 } from '../data/portfolio'
 import { PageIntro, SectionHeading, Tag } from '../components/ui'
@@ -29,21 +33,23 @@ export function Experience() {
       </PageIntro>
       <SectionHeading eyebrow="Graduate research" title="Research experience" />
       <div className="timeline">
-        {experience.slice(0, 1).map((item) => (
-          <article key={item.organization}>
-            <BriefcaseBusiness size={23} />
-            <div>
-              <p className="card-kicker">
-                {item.period ?? 'Graduate research'}
-              </p>
-              <h3>{item.role}</h3>
-              <p>
-                {item.organization} · {item.location}
-              </p>
-              <p className="muted">{item.description}</p>
-            </div>
-          </article>
-        ))}
+        <article>
+          <BriefcaseBusiness size={23} aria-hidden="true" />
+          <div>
+            <p className="card-kicker">{graduateResearchExperience.period}</p>
+            <h3>{graduateResearchExperience.role}</h3>
+            <p>
+              {graduateResearchExperience.organization} ·{' '}
+              {graduateResearchExperience.location}
+            </p>
+            <p className="muted">{graduateResearchExperience.description}</p>
+            <ul className="responsibility-list">
+              {graduateResearchExperience.responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
       </div>
       <section className="inner-section">
         <SectionHeading eyebrow="Research mentoring" title="Mentoring" />
@@ -131,17 +137,35 @@ export function Experience() {
       <section className="inner-section">
         <SectionHeading eyebrow="Industry experience" title="Internship" />
         <div className="timeline">
-          {experience.slice(1, 2).map((item) => (
-            <article key={item.organization}>
-              <BriefcaseBusiness size={23} />
-              <div>
-                <p className="card-kicker">{item.period}</p>
-                <h3>{item.role}</h3>
-                <p>
-                  {item.organization} · {item.location}
-                </p>
-                <p className="muted">{item.description}</p>
-              </div>
+          <article>
+            <BriefcaseBusiness size={23} aria-hidden="true" />
+            <div>
+              <p className="card-kicker">{industryExperience.period}</p>
+              <h3>{industryExperience.role}</h3>
+              <p>
+                {industryExperience.organization} ·{' '}
+                {industryExperience.location}
+              </p>
+              <ul className="responsibility-list">
+                {industryExperience.responsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section className="inner-section">
+        <SectionHeading
+          eyebrow="Selected engineering work"
+          title="Digital systems project"
+        />
+        <div className="engineering-work">
+          {selectedEngineeringWork.map((item) => (
+            <article key={item.title}>
+              <p className="card-kicker">{item.period}</p>
+              <h3>{item.title}</h3>
+              <p className="muted">{item.description}</p>
             </article>
           ))}
         </div>
@@ -149,18 +173,30 @@ export function Experience() {
       <section className="inner-section">
         <SectionHeading eyebrow="Community" title="Leadership" />
         <div className="timeline">
-          {experience.slice(2).map((item) => (
+          {leadership.map((item) => (
             <article key={item.organization}>
               <BriefcaseBusiness size={23} />
               <div>
                 {item.period && <p className="card-kicker">{item.period}</p>}
                 <h3>{item.role}</h3>
                 <p>{item.organization}</p>
-                <p className="muted">{item.description}</p>
               </div>
             </article>
           ))}
         </div>
+      </section>
+      <section className="inner-section">
+        <SectionHeading
+          eyebrow="Professional membership"
+          title="Affiliations"
+        />
+        <ul className="affiliation-list">
+          {professionalAffiliations.map((item) => (
+            <li key={item.organization}>
+              <strong>{item.organization}</strong> · {item.role} · {item.period}
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="inner-section">
         <SectionHeading eyebrow="Recognition" title="Achievements" />
@@ -248,12 +284,13 @@ export function Contact() {
       <PageIntro eyebrow="Contact" title="Contact">
         Connect about research collaboration, embedded systems and robotics,
         computer vision and AI engineering, cyber-physical and autonomous
-        systems research, or relevant engineering opportunities.
+        systems research, or full-time engineering and software roles. I am open
+        to nationwide relocation.
       </PageIntro>
       <div className="contact-panel">
         <Mail size={32} strokeWidth={1.2} aria-hidden="true" />
         <p className="eyebrow">Email</p>
-        <h2>Get in touch.</h2>
+        <h2>Research and professional email</h2>
         <div className="contact-email-list">
           <div>
             <h3>Institutional</h3>
@@ -313,10 +350,7 @@ export function Contact() {
 export function NotFound() {
   return (
     <div className="container page-content">
-      <PageIntro
-        eyebrow="404 / Page not found"
-        title="A path yet to be explored."
-      >
+      <PageIntro eyebrow="404 / Page not found" title="Page not found">
         This page doesn’t exist. Return to the homepage to find research,
         projects, and background.
       </PageIntro>

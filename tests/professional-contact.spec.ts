@@ -99,8 +99,15 @@ test('homepage and shared navigation lead to professional contact', async ({
 
   const footer = page.locator('footer')
   await expect(
-    footer.getByRole('link', { name: 'tsakib42@tntech.edu' }),
+    footer.getByRole('link', {
+      name: 'Professional email: thsakib.mist@gmail.com',
+    }),
+  ).toHaveAttribute('href', 'mailto:thsakib.mist@gmail.com')
+  await expect(
+    footer.getByRole('link', { name: 'Academic email: tsakib42@tntech.edu' }),
   ).toHaveAttribute('href', 'mailto:tsakib42@tntech.edu')
+  await expect(footer.getByText('Professional inquiries')).toBeVisible()
+  await expect(footer.getByText('Academic correspondence')).toBeVisible()
   for (const [label, url] of profileLinks.slice(0, 3)) {
     await expect(
       footer.getByRole('link', { name: `${label} (opens in a new tab)` }),

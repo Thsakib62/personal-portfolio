@@ -166,11 +166,11 @@ export function ContactCTA() {
   return (
     <section className="contact-cta container">
       <div>
-        <p className="eyebrow">Ideas become better together</p>
-        <h2>Let’s build what’s next.</h2>
+        <p className="eyebrow">Contact</p>
+        <h2>Research Collaboration & Engineering Opportunities</h2>
         <p>
-          Research collaborations. Engineering opportunities. Meaningful
-          conversations.
+          Get in touch about autonomous systems research, embedded engineering,
+          and related opportunities.
         </p>
       </div>
       <Link to="/contact" className="button button-light">

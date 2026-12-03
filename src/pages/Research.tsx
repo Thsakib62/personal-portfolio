@@ -63,7 +63,7 @@ export function Research() {
         <div className="research-lede">
           <div>
             <p className="eyebrow">Research direction</p>
-            <h2>From a camera frame to a closed-loop decision.</h2>
+            <h2>Perception, control, and system security</h2>
           </div>
           <p>
             My master’s research connects physical traffic-sign experiments,
@@ -75,7 +75,7 @@ export function Research() {
         </div>
         <SectionHeading
           eyebrow="01 / Research themes"
-          title="Questions across the autonomy stack"
+          title="Research themes"
         />
         <div className="theme-grid">
           {[

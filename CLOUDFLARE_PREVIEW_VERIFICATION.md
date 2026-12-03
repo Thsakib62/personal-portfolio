@@ -1,6 +1,6 @@
 # Cloudflare Pages preview verification
 
-Prepared 2026-11-12. This is a **future live-test procedure**, not permission to create a Pages project or publish a deployment. No Cloudflare URL exists in the repository and no live test ran in Phase 7G.3.
+Prepared 2026-11-12; updated for the single-resume build in Phase 7G.9. This procedure is **not permission** to upload or deploy. The existing temporary Preview serves an older build; run these updated checks only after a separately authorized new Preview deployment.
 
 ## Run only after owner authorization
 
@@ -13,22 +13,17 @@ Prepared 2026-11-12. This is a **future live-test procedure**, not permission to
 
 - Direct GET, hydrated page, expected heading/title, and refresh succeed for `/`, `/research`, `/projects`, `/projects/redap`, `/projects/pulse`, `/experience`, `/cv`, `/contact`, and `/projects/iot`. Primary navigation works. The unknown application route is expected to return HTML with **HTTP 200** and the React not-found view; that is a **soft 404** and remains an SEO decision.
 - A nonexistent `/documents/*.pdf` must return a genuine **HTTP 404** with the directory-specific “Document not found” page, never an HTML `200` SPA shell. A failure here blocks launch and calls for a targeted Pages routing fix; local Vite preview cannot certify this behavior.
-- Each of the six public PDFs must return `200`, `application/pdf`, a `%PDF-` body, its approved SHA-256, a matching `/cv` download link, and the expected browser filename:
+- The finalized engineering resume PDF must return `200`, `application/pdf`, a `%PDF-` body, its approved SHA-256, a matching `/cv` download and open link, and the expected browser filename:
 
-| Public PDF under `/documents/`                        | Approved SHA-256                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------ |
-| `Tahmid_Hasan_Sakib_Academic_CV.pdf`                  | `28E01298BD964FD9F68A6121891DA5710F5AB194BB47B9F3935638CF140AA7FD` |
-| `Tahmid_Hasan_Sakib_General_Engineering_Resume.pdf`   | `45430E0E0B600DD027F1D09254941975A3F6EEF17E8536D2CBEA1FBAB3F1BDFC` |
-| `Tahmid_Hasan_Sakib_Embedded_Robotics_Resume.pdf`     | `7A442726646DB94CCF0C55AA269E9F1A2E3724BE5959AFCEE3E81F182332E878` |
-| `Tahmid_Hasan_Sakib_AI_ML_Computer_Vision_Resume.pdf` | `14D431F6238E7ACD0AE7170DFA2D3226DE1E10A3E9E4C36FB35642699EAEF78C` |
-| `Tahmid_Hasan_Sakib_Hardware_Electrical_Resume.pdf`   | `CDC5B459495DFD25557C9E8D7E15A1F2CE76D4FBAE115CD52399F2BCD606F6F1` |
-| `Tahmid_Hasan_Sakib_Research_Simulation_Resume.pdf`   | `70E54FC65A07A13B4A8108A0A8F1D48BEBB0FD44AF7C4D8415E28FE68667F20B` |
+| Public PDF under `/documents/`  | Approved SHA-256                                                   |
+| ------------------------------- | ------------------------------------------------------------------ |
+| `Tahmid_Hasan_Sakib_Resume.pdf` | `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457` |
 
-The local and live tests import these values from `tests/fixtures/approvedDocuments.ts`. Do not replace or regenerate the approved PDFs to make a mismatch pass.
+The local and live tests import this value from `tests/fixtures/approvedResume.ts`. Do not replace or regenerate the approved PDF to make a mismatch pass. Check the six removed PDF paths on the newly deployed preview; historical deployments may still serve them.
 
 - An unauthenticated preview should respond publicly if no Access policy is enabled. The preview response must include **`X-Robots-Tag: noindex`**. This is an HTTP header, distinct from an HTML `<meta name="robots">`, a `robots.txt` file, or an access restriction. **Noindex does not make a URL private.** If the owner later enables Cloudflare Access, the unauthenticated smoke test will need a separately approved authentication approach; do not place credentials in Git or bypass Access.
 - The suite checks 360, 390, 768, 1280, and 1440 px, including overflow, navigation and mobile menu, focus and Escape behavior, figure dialog, theme switching, contact and CV links, image loads, console/network failures, and axe scans. These automated checks do not establish complete screen-reader or real-device accessibility.
-- Known candidate private paths (one DOCX path, two release-record paths, and the built JavaScript source-map path) must not expose those files. This is a bounded check, not an unrestricted host scan. The local production inventory and normal document tests also require exactly six PDFs and no DOCX, private release record, or source map.
+- Known candidate private paths (one DOCX path, two release-record paths, and the built JavaScript source-map path) must not expose those files. This is a bounded check, not an unrestricted host scan. The local production inventory and normal document tests require exactly one PDF and no DOCX, private release record, or source map.
 
 Playwright prints pass/fail details. Screenshots are produced **only when `test:preview` is intentionally run** and remain under ignored `test-results/preview-*.png`; failure traces are under `test-results/preview/`. Preserve the test output and Cloudflare build log in a private review folder outside Git, recording the deployment URL and commit SHA. Do not commit screenshots, traces, credentials, or private logs. A local pass must never be reported as a Cloudflare pass.
 
@@ -40,7 +35,7 @@ Playwright prints pass/fail details. Screenshots are produced **only when `test:
 
 **Manual/isolated alternatives:** a temporary Direct Upload project can also use a build prepared outside Git and dashboard drag-and-drop; this still deploys publicly and retains the Direct Upload migration limit. Local Vite preview remains unpublished but cannot verify Cloudflare routing or response headers. Cloudflare Access may restrict preview URLs after owner authorization; its preview policy does not automatically protect the production `pages.dev` hostname.
 
-Creating any project, selecting its production branch, connecting GitHub, uploading `dist`, enabling Access, or publishing any Pages URL requires a **new explicit owner authorization**. The six PDFs are approved for public distribution, but that approval does not authorize launching the website.
+Creating any project, selecting its production branch, connecting GitHub, uploading `dist`, enabling Access, or publishing any Pages URL requires a **new explicit owner authorization**. The finalized resume PDF is approved for public distribution, but that approval does not authorize launching the website.
 
 ## Production gates still open
 

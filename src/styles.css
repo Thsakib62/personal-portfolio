@@ -937,53 +937,65 @@ main:focus {
   border-top: 1px solid var(--line);
   font-size: 0.9rem;
 }
-.document-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-bottom: 35px;
-}
-.document-card {
+.resume-panel {
   border: 1px solid var(--line);
-  padding: 40px;
+  padding: clamp(20px, 3vw, 40px);
   border-radius: 5px;
   background: var(--card);
+  margin-bottom: 35px;
 }
-.document-card > svg {
-  color: var(--accent);
-  margin-bottom: 25px;
+.resume-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
 }
-.document-card h2 {
+.resume-panel-heading h2 {
   font-size: 1.65rem;
+  margin-top: 8px;
 }
-.document-card p {
+.resume-panel-heading p:not(.eyebrow) {
   color: var(--muted);
-  margin-top: 15px;
+  margin-top: 10px;
   font-size: 0.9rem;
 }
-.document-card .tag {
-  margin-top: 25px;
+.resume-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.document-download {
-  display: inline-flex;
-  align-items: center;
+.resume-actions .button {
   gap: 9px;
-  margin-top: 25px;
-  color: var(--accent);
-  font-size: 0.82rem;
-  font-weight: 600;
 }
-.document-download:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.resume-tags {
+  margin: 24px 0;
 }
-.document-format {
-  margin-left: 3px;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+.resume-viewer-shell {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  min-width: 0;
 }
-.document-card .small {
-  font-size: 0.78rem;
+.resume-viewer {
+  display: block;
+  width: 100%;
+  height: min(78vh, 900px);
+  min-height: 580px;
+  border: 0;
+}
+.resume-mobile-note {
+  display: none;
+}
+@media (max-width: 900px) {
+  .resume-viewer-shell {
+    display: none;
+  }
+  .resume-mobile-note {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
 }
 .contact-panel {
   max-width: 820px;
@@ -1544,12 +1556,14 @@ main:focus {
   .timeline .card-kicker {
     font-size: 0.57rem;
   }
-  .document-grid {
-    grid-template-columns: 1fr;
-  }
-  .document-card,
   .contact-panel {
     padding: 28px;
+  }
+  .resume-actions {
+    width: 100%;
+  }
+  .resume-actions .button {
+    flex: 1 1 180px;
   }
   .contact-page .text-link {
     white-space: normal;

@@ -2,19 +2,19 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { approvedDocuments } from '../tests/fixtures/approvedDocuments'
+import { approvedResume } from '../tests/fixtures/approvedResume'
 
 const baseURL = process.env.PREVIEW_BASE_URL!
 const expectedOrigin = new URL(baseURL).origin
 const routes = [
   ['/', 'Tahmid Hasan Sakib'],
-  ['/research', 'Building trust into autonomy'],
-  ['/projects', 'Ideas, made tangible'],
+  ['/research', 'Autonomous Systems Research'],
+  ['/projects', 'Engineering Projects & Case Studies'],
   ['/projects/redap', 'REDAP'],
   ['/projects/pulse', 'PULSE'],
-  ['/experience', 'A foundation for what'],
-  ['/cv', 'The fuller picture'],
-  ['/contact', 'A conversation can start something'],
+  ['/experience', 'Professional Experience'],
+  ['/cv', 'Resume'],
+  ['/contact', 'Contact'],
   ['/projects/iot', 'Network intrusion detection for IoT devices'],
 ] as const
 
@@ -162,31 +162,49 @@ test('missing document returns a real 404 instead of the SPA shell', async ({
   expect(body).not.toContain('id="root"')
 })
 
-test('six approved PDFs retain exact bytes, links, and download names', async ({
+test('the approved resume retains exact bytes, links, and download name', async ({
   page,
   request,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1440')
   await page.goto('/cv')
-  await expect(page.locator('.document-card')).toHaveCount(6)
-  for (const document of approvedDocuments) {
-    const path = `/documents/${document.filename}`
-    const response = await request.get(path, { maxRedirects: 0 })
-    expect(response.status(), path).toBe(200)
-    expect(response.headers()['content-type'], path).toContain(
-      'application/pdf',
-    )
-    const bytes = await response.body()
-    expect(bytes.subarray(0, 5).toString(), path).toBe('%PDF-')
-    expect(sha256(bytes), path).toBe(document.sha256)
-    const link = page.getByRole('link', { name: document.label })
-    await expect(link).toHaveAttribute('href', path)
-    await expect(link).toHaveAttribute('download', '')
-    const downloadPromise = page.waitForEvent('download')
-    await link.click()
-    const download = await downloadPromise
-    expect(download.suggestedFilename()).toBe(document.filename)
-    expect(sha256(readFileSync((await download.path())!))).toBe(document.sha256)
+  const path = `/documents/${approvedResume.filename}`
+  const response = await request.get(path, { maxRedirects: 0 })
+  expect(response.status(), path).toBe(200)
+  expect(response.headers()['content-type'], path).toContain('application/pdf')
+  const bytes = await response.body()
+  expect(bytes.subarray(0, 5).toString(), path).toBe('%PDF-')
+  expect(sha256(bytes), path).toBe(approvedResume.sha256)
+  const link = page.getByRole('link', { name: approvedResume.label })
+  await expect(link).toHaveAttribute('href', path)
+  await expect(link).toHaveAttribute('download', '')
+  await expect(page.getByRole('link', { name: /Open PDF/ })).toHaveAttribute(
+    'href',
+    path,
+  )
+  await expect(
+    page.getByTitle("Preview of Tahmid Hasan Sakib's engineering resume PDF"),
+  ).toHaveAttribute('src', path)
+  const downloadPromise = page.waitForEvent('download')
+  await link.click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toBe(approvedResume.filename)
+  expect(sha256(readFileSync((await download.path())!))).toBe(
+    approvedResume.sha256,
+  )
+  for (const oldPath of [
+    '/documents/Tahmid_Hasan_Sakib_Academic_CV.pdf',
+    '/documents/Tahmid_Hasan_Sakib_General_Engineering_Resume.pdf',
+    '/documents/Tahmid_Hasan_Sakib_Embedded_Robotics_Resume.pdf',
+    '/documents/Tahmid_Hasan_Sakib_AI_ML_Computer_Vision_Resume.pdf',
+    '/documents/Tahmid_Hasan_Sakib_Hardware_Electrical_Resume.pdf',
+    '/documents/Tahmid_Hasan_Sakib_Research_Simulation_Resume.pdf',
+  ]) {
+    const oldResponse = await request.get(oldPath, {
+      maxRedirects: 0,
+      failOnStatusCode: false,
+    })
+    expect(oldResponse.status(), oldPath).toBe(404)
   }
 })
 
@@ -204,7 +222,7 @@ test('preview indexing header and expected private paths are safe', async ({
   expect(favicon.status()).toBe(200)
   expect(favicon.headers()['content-type']).toContain('image/svg+xml')
   for (const path of [
-    '/documents/Tahmid_Hasan_Sakib_Academic_CV.docx',
+    '/documents/Tahmid_Hasan_Sakib_Resume.docx',
     '/09_PUBLIC_DOCUMENT_RELEASE_MANIFEST.md',
     '/06_PUBLIC_DOCUMENT_RELEASE_CHECKLIST.md',
   ]) {
@@ -318,7 +336,7 @@ test('responsive navigation, themes, figures, links, and axe checks', async ({
     ).toHaveAttribute('rel', 'noopener noreferrer')
   }
   await observation.navigate(() => page.goto('/cv'))
-  await expect(page.locator('.document-card a[download]')).toHaveCount(6)
+  await expect(page.locator('a[download]')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(
     await page.evaluate(

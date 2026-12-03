@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import {
-  cvDocumentCategories,
+  resumeDocument,
   earlierProjects,
   researchProjects,
 } from '../src/data/portfolio'
@@ -18,9 +18,7 @@ const projectRoutes = [...researchProjects, ...earlierProjects].map(
   ({ id }) => `/projects/${id}`,
 )
 const routes = [...mainRoutes, ...projectRoutes, '/not-a-page']
-const approvedDocumentPaths = cvDocumentCategories.flatMap((document) =>
-  document.state === 'available' ? [document.pdfUrl] : [],
-)
+const approvedDocumentPaths = [resumeDocument.pdfUrl]
 
 test('build keeps Cloudflare SPA fallback and document 404 assets distinct', async ({
   page,

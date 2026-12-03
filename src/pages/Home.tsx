@@ -63,7 +63,7 @@ export function Home() {
             </Link>
             <Link to="/cv" className="cv-link">
               <FileText size={16} />
-              CV / Resume
+              Resume
             </Link>
           </div>
           <div className="hero-affiliation">

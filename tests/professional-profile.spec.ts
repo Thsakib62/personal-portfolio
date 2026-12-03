@@ -53,24 +53,18 @@ test('approved portrait loads with its natural proportions on the homepage', asy
   })
 })
 
-test('six approved document categories have working download controls', async ({
+test('one approved resume has working open and download controls', async ({
   page,
 }) => {
   await page.goto('/cv')
-  const cards = page.locator('.document-card')
-  await expect(cards).toHaveCount(6)
-  for (const title of [
-    'Academic Curriculum Vitae',
-    'General Engineering Resume',
-    'Embedded Systems / Robotics Resume',
-    'AI / Machine Learning / Computer Vision Resume',
-    'Hardware / Electrical Engineering Resume',
-    'Research / Simulation Resume',
-  ]) {
-    await expect(page.getByRole('heading', { name: title })).toBeVisible()
-  }
-  await expect(cards.getByText('In preparation')).toHaveCount(0)
-  await expect(cards.locator('a[download]')).toHaveCount(6)
+  await expect(
+    page.getByRole('heading', { name: 'Engineering resume' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Download Resume (PDF)' }),
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: /Open PDF/ })).toBeVisible()
+  await expect(page.locator('a[download]')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 
@@ -129,12 +123,12 @@ test('public images resolve and navigation and theme remain available', async ({
     await mobileMenu.click()
     await page
       .getByRole('navigation', { name: 'Mobile navigation' })
-      .getByRole('link', { name: 'CV / Resume' })
+      .getByRole('link', { name: 'Resume' })
       .click()
   } else {
     await page
       .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'CV / Resume' })
+      .getByRole('link', { name: 'Resume' })
       .click()
   }
   await expect(page).toHaveURL('/cv')

@@ -23,19 +23,19 @@ npm test
 
 - `src/data/portfolio.ts` — structured profile, verified contact links, independent and earlier projects, publication records, skills, education, experience, mentoring, achievements, and navigation.
 - `src/data/researchProjects.ts` — graduate research case studies and references to six approved research figures.
-- `src/data/models.ts` — project and publication types plus guarded preparation/available CV document states.
+- `src/data/models.ts` — project and publication types plus a guarded same-origin PDF path.
 - `src/pages/Home.tsx` — selected research, publication, and background preview.
 - `src/pages/Research.tsx` — themes and searchable, category/year-filterable publication record.
 - `src/pages/Projects.tsx` — project index, filters, and reusable detail route at `/projects/:id`.
-- `src/pages/Sections.tsx` — experience, education, six CV/resume categories, contact, and 404.
+- `src/pages/Sections.tsx` — experience, education, a single resume preview, contact, and 404.
 - `src/components` and `src/styles.css` — shared design system, themes, navigation, figure viewer, and reusable cards.
 - `CONTENT_TODO.md` — unresolved verification and assets.
 
 The Research page separates accepted journal work, published conference papers, an extended abstract/poster contribution, a manuscript under review, and a registered manuscript awaiting full submission. BibTeX actions appear only for published conference records with the required citation fields. Final publisher metadata and some individual contribution details remain open in `CONTENT_TODO.md`.
 
-The site contains one approved professional portrait, six approved research figures, and six owner-approved CV/resume PDFs in `public/documents/`. Each document category has a same-origin PDF download link. It hosts no research video or paper PDF. Contact uses owner-authorized institutional email and professional profiles; it has no phone number or contact form.
+The site contains one approved professional portrait, six approved research figures, and one owner-approved engineering resume PDF in `public/documents/`. The Resume page offers a native browser preview, open link, and same-origin download. It hosts no research video or paper PDF. Contact uses owner-authorized institutional email and professional profiles; it has no phone number or contact form. The exact resume PDF itself includes owner-approved personal contact information.
 
-The downloadable PDFs are public release copies of the academic CV and five role-focused resumes. Editable DOCX sources and private verification records are not part of this repository. Document availability is controlled by the typed entries in `src/data/portfolio.ts`; new or revised PDFs require separate owner approval and integrity checks before they are added.
+The downloadable PDF is the owner's finalized two-page engineering resume. Earlier specialized public downloads were removed. Editable DOCX sources and private verification records are not part of this repository. The PDF URL is set in `src/data/portfolio.ts`; a replacement requires separate owner approval and integrity checks.
 
 ## Hosting
 

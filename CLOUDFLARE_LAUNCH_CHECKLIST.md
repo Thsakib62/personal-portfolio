@@ -13,18 +13,13 @@ Phase 7G.3 added the opt-in `npm run test:preview` smoke suite and [controlled p
 
 ## Approved documents
 
-Only these six owner-approved PDFs should be present in `dist/documents/`:
+Only the finalized owner-approved resume PDF should be present in a new `dist/documents/` build:
 
-| CV category                 | Public path                                                      |
-| --------------------------- | ---------------------------------------------------------------- |
-| Academic CV                 | `/documents/Tahmid_Hasan_Sakib_Academic_CV.pdf`                  |
-| General Engineering         | `/documents/Tahmid_Hasan_Sakib_General_Engineering_Resume.pdf`   |
-| Embedded Systems / Robotics | `/documents/Tahmid_Hasan_Sakib_Embedded_Robotics_Resume.pdf`     |
-| AI / ML / Computer Vision   | `/documents/Tahmid_Hasan_Sakib_AI_ML_Computer_Vision_Resume.pdf` |
-| Hardware / Electrical       | `/documents/Tahmid_Hasan_Sakib_Hardware_Electrical_Resume.pdf`   |
-| Research / Simulation       | `/documents/Tahmid_Hasan_Sakib_Research_Simulation_Resume.pdf`   |
+| Document           | Public path                                | SHA-256                                                            |
+| ------------------ | ------------------------------------------ | ------------------------------------------------------------------ |
+| Engineering resume | `/documents/Tahmid_Hasan_Sakib_Resume.pdf` | `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457` |
 
-- Run `npm test` after `npm run build`: `tests/document-download.spec.tsx` checks exact approved SHA-256 values, PDF MIME type, download filenames, build assets, and browser downloads. Recheck all six live preview responses and compare downloaded SHA-256 hashes with `CONTENT_TODO.md` before production launch. No DOCX, private manifest, or additional PDF should be served.
+- Run `npm test` after `npm run build`: `tests/document-download.spec.ts` checks the exact approved SHA-256, PDF MIME type, filename, build assets, and browser download. Recheck the single live preview response against `CONTENT_TODO.md` before production launch. Historical deployments may still serve removed PDFs; verify their actual behavior separately. No DOCX, private manifest, or additional PDF should be served in the new build.
 
 ## URL, indexing, and metadata
 
@@ -37,7 +32,7 @@ Only these six owner-approved PDFs should be present in `dist/documents/`:
 
 1. After explicit authorization, connect the GitHub repository in **Workers & Pages > Create > Pages > Connect to Git**, select `main` as production, and review branch deployment controls. By default, nonproduction branches may create preview deployments; choose the desired preview policy before connecting.
 2. Inspect **Deployments > View build** for install/build logs, resolved Node version, output directory, and the commit SHA. A local build alone does not verify Cloudflare behavior.
-3. On the preview URL, verify SPA deep links and refresh, the six PDF response headers/download names/hashes, missing-PDF 404, contact links, research figures/dialogs, themes, and browser console/network activity. Check `X-Robots-Tag: noindex` on the preview response.
+3. On an updated preview URL, verify SPA deep links and refresh, the resume PDF response headers/download name/hash, missing-PDF 404, contact links, research figures/dialogs, themes, and browser console/network activity. Check `X-Robots-Tag: noindex` on the preview response.
 4. Review at 360, 390, 768, 1280, and 1440 px; complete real-device keyboard and screen-reader checks, including PDF reading order. Automated axe and local screenshots are supporting evidence, not a substitute.
 5. Obtain owner and relevant collaborator signoff on public research metrics, figure rights, attribution, and security disclosure. Keep IEEE Access final publisher metadata and MECC citation details pending; change REDAP from registration/pending only after confirmed full submission.
 6. Obtain explicit approval of the actual production URL, indexing/canonical/sitemap/social-image choices, and production deployment. Do not merge or enable automatic production deployment before this gate.

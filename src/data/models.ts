@@ -17,24 +17,13 @@ export function publicPdfPath(path: `/${string}.pdf`): PublicPdfPath {
   return path as PublicPdfPath
 }
 
-export type CvDocument =
-  | {
-      state: 'preparation'
-      title: string
-      description: string
-      statusLabel: 'In preparation'
-      pdfUrl?: never
-      downloadLabel?: never
-    }
-  | {
-      state: 'available'
-      title: string
-      description: string
-      pdfUrl: PublicPdfPath
-      downloadLabel: string
-      format: 'PDF'
-      statusLabel?: never
-    }
+export interface PublicDocument {
+  title: string
+  description: string
+  pdfUrl: PublicPdfPath
+  downloadLabel: string
+  format: 'PDF'
+}
 
 export interface EvidenceMetric {
   value: string

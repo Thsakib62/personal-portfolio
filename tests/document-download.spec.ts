@@ -59,7 +59,7 @@ test('the single approved resume is previewed and downloadable without altering 
   ])
   expect(
     builtFiles.filter((file) =>
-      /\.docx$|\.map$|PUBLIC_DOCUMENT_RELEASE_MANIFEST|PUBLIC_DOCUMENT_RELEASE_CHECKLIST/i.test(
+      /\.docx$|\.map$|\.tex$|\.bib$|\.log$|transcript|private|PUBLIC_DOCUMENT_RELEASE_MANIFEST|PUBLIC_DOCUMENT_RELEASE_CHECKLIST/i.test(
         file,
       ),
     ),

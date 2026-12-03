@@ -29,6 +29,7 @@ export interface ProfessionalProfileLink {
 
 export const professionalContact = {
   email: 'tsakib42@tntech.edu',
+  personalEmail: 'thsakib.mist@gmail.com',
   profiles: [
     {
       id: 'linkedin',
@@ -215,6 +216,12 @@ export const skills = [
       'Java',
       'MATLAB',
       'Verilog HDL',
+      'Assembly language',
+      'SQL',
+      'Object-oriented programming',
+      'CMake',
+      'Bash',
+      'SSH',
       'Git',
       'Docker',
       'LaTeX',
@@ -231,6 +238,8 @@ export const skills = [
       'NumPy',
       'Pandas',
       'Adversarial ML',
+      'CUDA',
+      'TensorRT',
     ],
   },
   {
@@ -238,12 +247,13 @@ export const skills = [
     items: [
       'ROS 2',
       'SROS2',
-      'Linux',
+      'Embedded Linux',
       'NVIDIA Jetson',
       'QCar1 / QCar2',
       'Camera & LiDAR integration',
       'Arduino / AVR',
       'UART / I2C / SPI / GPIO / PWM',
+      'RViz',
     ],
   },
   {
@@ -255,15 +265,19 @@ export const skills = [
       'Experimental protocols',
       'Benchmarking',
       'Root-cause analysis',
+      'Software testing & debugging',
+      'System integration',
+      'DDS / TCP/IP / UDP',
     ],
   },
   {
     area: 'Hardware & electronics',
     items: [
       'Circuits',
-      'Schematic reading',
+      'PCB schematic reading',
       'Cadence VLSI',
-      'Digital logic & RTL simulation',
+      'Digital logic',
+      'Verilog RTL simulation & testbenches',
       'LTspice',
       'Sensor interfaces',
     ],
@@ -334,11 +348,15 @@ export const publications: Publication[] = [
     title:
       'Vulnerability Assessment of Adversarial Image Attacks in a Miniaturized Autonomous Vehicle Testbed without Relying on Way-Point Information',
     year: 2026,
-    category: 'Accepted journal article',
-    status: 'Accepted for publication in IEEE Access, 2026',
+    category: 'Published journal article',
+    status: 'Published in IEEE Access, 2026',
     authors:
       'Tahmid Hasan Sakib, Abhijeet Solanki, Wesam Al Amiri, Syed Rafay Hasan, Syed Ali Asad Rizvi, Terry N. Guo',
     venueContext: 'IEEE Access',
+    doi: '10.1109/ACCESS.2026.3756624',
+    url: 'https://ieeexplore.ieee.org/document/11810615/',
+    urlLabel: 'IEEE Xplore record',
+    note: 'DOI: 10.1109/ACCESS.2026.3756624',
   },
   {
     id: 'pulse-manuscript',
@@ -365,14 +383,51 @@ export const publications: Publication[] = [
   },
 ]
 
-export const education = [
+interface EducationEntry {
+  institution: string
+  qualification: string
+  location: string
+  period: string
+  description: string
+  gpa?: string
+  research?: string
+  coursework: { group: string; courses: string[] }[]
+}
+
+export const education: EducationEntry[] = [
   {
     institution: 'Tennessee Technological University',
     qualification: 'Master of Science in Electrical and Computer Engineering',
     location: 'Cookeville, Tennessee',
     period: 'Expected December 2026',
     description:
-      'Master’s thesis successfully defended; official degree conferral pending. GPA: 4.00/4.00.',
+      'Master’s thesis successfully defended; official degree conferral pending.',
+    gpa: '4.00/4.00',
+    research: 'Research & Thesis',
+    coursework: [
+      {
+        group: 'Systems and hardware',
+        courses: [
+          'Linear Systems Analysis',
+          'Introduction to Digital VLSI',
+          'Microprocessor Systems',
+        ],
+      },
+      {
+        group: 'AI and security',
+        courses: [
+          'Machine Learning',
+          'Trustworthy Artificial Intelligence',
+          'Edge AI Security',
+          'Securing Autonomous Vehicle Sensors',
+          'Cyber-Physical Systems: Security, Vulnerabilities, and Defense',
+        ],
+      },
+      {
+        group: 'Research methods',
+        courses: ['Introduction to Graduate Research'],
+      },
+    ],
   },
   {
     institution: 'Military Institute of Science and Technology',
@@ -380,6 +435,64 @@ export const education = [
     location: 'Dhaka, Bangladesh',
     period: 'August 2021',
     description: 'Graduated August 2021.',
+    coursework: [
+      {
+        group: 'Computer science and software',
+        courses: [
+          'Structured Programming Language',
+          'Object-Oriented Programming',
+          'Data Structures',
+          'Algorithms',
+          'Operating Systems',
+          'Software Engineering',
+          'Database Management Systems',
+          'Compiler',
+          'Theory of Computation',
+          'System Analysis, Design and Development',
+          'Computer Networks',
+          'Data Communication',
+          'Data and Network Security',
+          'Engineering Ethics',
+        ],
+      },
+      {
+        group: 'Computer architecture and digital systems',
+        courses: [
+          'Digital Logic Design',
+          'VLSI Design',
+          'Microprocessors and Microcontrollers',
+          'Computer Interfacing',
+          'Computer Architecture',
+          'Digital System Design',
+          'Assembly Language Programming',
+          'Digital Electronics and Pulse Technique',
+        ],
+      },
+      {
+        group: 'Electronics and hardware',
+        courses: [
+          'Electrical Circuit Analysis',
+          'Electronic Devices and Circuits',
+          'Electrical Drives and Instrumentation',
+        ],
+      },
+      {
+        group: 'AI, mathematics, and data',
+        courses: [
+          'Numerical Analysis',
+          'Computer Graphics',
+          'Artificial Intelligence',
+          'Pattern Recognition',
+          'Applied Statistics and Queuing Theory',
+          'Discrete Mathematics',
+          'Mathematical Analysis for Computer Science',
+        ],
+      },
+      {
+        group: 'Engineering practice',
+        courses: ['Engineering Economics', 'Engineering Management'],
+      },
+    ],
   },
 ]
 export const experience = [

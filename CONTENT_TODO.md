@@ -4,9 +4,9 @@ This portfolio separates supported facts from provisional wording. Review the su
 
 ## Publication verification
 
-- [x] Owner confirmed IEEE Access acceptance in 2026; the public listing now says accepted for publication. Owner confirmed PULSE under review at VTC 2027-Spring and a personal MECC 2025 poster presentation.
-- [ ] Verify final IEEE Access publisher DOI, author list, volume, issue, pages, and publication date. Do not use template DOI or year text as citation evidence.
-- [ ] Recheck publisher-exported author order, page ranges, and final citation format for SATC 2026, MILCOM 2025, and ACMI 2021. The existing DOI links are retained.
+- [x] The IEEE-deposited Crossref record verifies IEEE Access publication in 2026, DOI `10.1109/ACCESS.2026.3756624`, the author order, and the IEEE Xplore document link. Owner confirmed PULSE under review at VTC 2027-Spring and a personal MECC 2025 poster presentation.
+- [ ] Review the final IEEE Access publisher citation for volume, issue, final pages, and precise publication date before adding them. The publisher-deposited record currently gives the DOI and year but no final volume or page range.
+- [x] Publisher-deposited DOI records confirm titles, authors, venues, and links for SATC 2026, MILCOM 2025, and ACMI 2021. The existing DOI links are retained.
 - [ ] Reconcile the MECC 2025 Zenodo extended-abstract/poster record with a formal proceedings citation and page range before claiming indexed proceedings publication. The poster presentation is owner-confirmed.
 - [ ] Confirm REDAP full CVPR 2027 submission before any public "submitted" or "under review" label. The registered manuscript and the PULSE manuscript remain private.
 - [ ] Add page ranges, volume/issue where applicable, and publisher-exported BibTeX if the generated minimal citations need replacement.
@@ -31,6 +31,7 @@ This portfolio separates supported facts from provisional wording. Review the su
 ## Profile, education, experience, and achievements
 
 - [x] Owner confirmed the M.S. in Electrical and Computer Engineering, 4.00/4.00 current GPA, successful thesis defense, pending December 2026 conferral, and MIST B.Sc. in CSE completed August 2021. Public copy preserves the pending conferral distinction.
+- [x] Private academic records were checked for the displayed current graduate GPA and selected graduate and undergraduate coursework. The source records and course grades remain private; official M.S. degree conferral is still pending.
 - [x] Owner confirmed the May 2024–Present Graduate Research Assistant appointment and the December 2019–January 2020 Robi Hardware Engineer Intern role and duties.
 - [x] Owner confirmed NSF REU graduate mentoring in summers 2025 and 2026, the Banglalink placement and board scholarships, and selected 2020 leadership roles.
 - [x] Professional portrait supplied and approved for the homepage; the public copy contains no source metadata.
@@ -40,11 +41,11 @@ This portfolio separates supported facts from provisional wording. Review the su
 
 ## Links and documents
 
-- [x] Owner supplied and authorized institutional email, GitHub, LinkedIn, Google Scholar, ORCID, and Kaggle links. The Contact page uses these exact details.
+- [x] Owner supplied and authorized institutional and personal professional email addresses, plus GitHub, LinkedIn, Google Scholar, ORCID, and Kaggle links. The Contact page presents both email addresses by purpose; the shared footer retains the institutional address.
 - [x] Owner approved the exact finalized two-page engineering resume PDF for public distribution. The source and public copy must retain SHA-256 `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457`. The six earlier public CV/resume PDFs are removed from new builds; private archives remain untouched.
 - [ ] Verify the new `/documents/Tahmid_Hasan_Sakib_Resume.pdf` URL, MIME type, download behavior, checksum, native preview, and keyboard/accessibility behavior on a newly authorized Cloudflare preview. Existing historical deployments may still serve the earlier six PDF paths.
-- [ ] The finalized PDF itself includes owner-approved personal contact information. The website Contact page remains on the institutional email; confirm separately before changing any contact details outside the PDF.
-- [ ] Reconcile the resume's REDAP “under review” line with completed full-submission confirmation. The website retains “registered; full submission pending” until verified. Review the IEEE Xplore document reference and final citation metadata before updating the site publication record.
+- [x] The finalized PDF includes owner-approved contact information. The Contact page now lists the separately authorized personal email; the phone number remains confined to the unchanged PDF.
+- [ ] Reconcile the resume's REDAP "under review" line with completed full-submission confirmation. The website retains "registered; full submission pending" until verified. IEEE Access's DOI and document link are verified; final volume/issue/pages and exact publication date still require publisher citation review.
 - [ ] Perform a human screen-reader check of PDF reading order and links if required for final accessibility signoff. Tagged PDFs and selectable text do not establish PDF/UA compliance.
 - [ ] Verify any future lab/institution profile or personal domain link before adding it.
 - [ ] Provide approved repository and demo links. There are no guessed URLs in the site.

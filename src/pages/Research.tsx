@@ -11,7 +11,7 @@ import {
 } from '../components/ui'
 
 const categories: PublicationCategory[] = [
-  'Accepted journal article',
+  'Published journal article',
   'Published conference papers',
   'Conference extended abstract / poster',
   'Manuscript under review',
@@ -113,8 +113,8 @@ export function Research() {
               <p className="eyebrow">02 / Research record</p>
               <h2 id="publications-title">Publications & manuscripts</h2>
               <p className="section-intro">
-                Accepted and published work, a conference poster contribution,
-                and unpublished manuscripts are separated by status.
+                Published work, a conference poster contribution, and
+                unpublished manuscripts are separated by status.
               </p>
             </div>
           </div>

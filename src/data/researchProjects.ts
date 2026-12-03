@@ -241,7 +241,7 @@ export const researchProjects: Project[] = [
       ],
     },
     resources:
-      'The related QCar1 paper is accepted for publication in IEEE Access, 2026. Final publisher citation details remain pending.',
+      'The related QCar1 paper was published in IEEE Access in 2026. Its DOI and publisher record are linked from the Research page.',
     publicationIds: ['access-manuscript'],
     media: [
       { type: 'image', label: 'QCar1 testbed and figures reserved' },

@@ -928,6 +928,53 @@ main:focus {
   margin-top: 0;
   font-size: 0.65rem;
 }
+.education-gpa {
+  color: var(--accent);
+  font-weight: 700;
+}
+.education-research {
+  color: var(--muted);
+}
+.coursework-details {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  max-width: 880px;
+}
+.coursework-details summary {
+  cursor: pointer;
+  padding: 16px 0;
+  color: var(--accent);
+  font-weight: 650;
+}
+.coursework-details summary span {
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.coursework-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.coursework-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+  padding: 8px 0 16px;
+}
+.coursework-groups h4 {
+  font-size: 0.92rem;
+}
+.coursework-groups ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.82rem;
+}
+.coursework-groups li {
+  margin: 5px 0;
+}
 .achievement-list {
   list-style: none;
   padding: 0;
@@ -1022,12 +1069,29 @@ main:focus {
   color: var(--accent);
   margin: 0;
 }
+.contact-email-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+.contact-email-list > div {
+  min-width: 0;
+}
+.contact-email-list h3 {
+  font-size: 0.95rem;
+}
+.contact-email-list p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
 .contact-email {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   max-width: 100%;
-  margin-top: 22px;
+  margin-top: 10px;
   color: var(--accent);
   font-size: clamp(1rem, 2.1vw, 1.4rem);
   font-weight: 600;
@@ -1558,6 +1622,10 @@ main:focus {
   }
   .contact-panel {
     padding: 28px;
+  }
+  .contact-email-list,
+  .coursework-groups {
+    grid-template-columns: 1fr;
   }
   .resume-actions {
     width: 100%;

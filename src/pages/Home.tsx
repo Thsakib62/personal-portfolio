@@ -3,8 +3,8 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Cpu,
   FileText,
-  MapPin,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
@@ -92,13 +92,12 @@ export function Home() {
           </div>
           <div className="profile-note">
             <div className="note-icon">
-              <MapPin size={18} />
+              <Cpu size={18} aria-hidden="true" />
             </div>
             <div>
               <strong>Autonomous systems research</strong>
               <p>Autonomy · Security · Embedded AI</p>
             </div>
-            <ArrowUpRight size={20} />
           </div>
         </motion.aside>
         <a href="#about" className="scroll-cue">

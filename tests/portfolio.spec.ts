@@ -110,8 +110,11 @@ test('research search, status filters and citations use supported records', asyn
   await page.goto('/research')
   await expect(page.locator('.publication-entry')).toHaveCount(7)
   await expect(
-    page.getByRole('heading', { name: 'Registered / in preparation' }),
+    page.getByRole('heading', { name: 'Manuscript under review' }),
   ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Registered / in preparation' }),
+  ).toHaveCount(0)
   await page
     .getByRole('searchbox', { name: 'Search publications' })
     .fill('Naturalistic')
@@ -123,7 +126,7 @@ test('research search, status filters and citations use supported records', asyn
   ).toBeVisible()
   await page.getByRole('searchbox', { name: 'Search publications' }).fill('')
   await page.getByLabel('Category').selectOption('Manuscript under review')
-  await expect(page.locator('.publication-entry')).toHaveCount(1)
+  await expect(page.locator('.publication-entry')).toHaveCount(2)
   await expect(page.getByRole('button', { name: 'Copy BibTeX' })).toHaveCount(0)
   await page.getByLabel('Category').selectOption('Published conference papers')
   await expect(page.locator('.publication-entry')).toHaveCount(3)

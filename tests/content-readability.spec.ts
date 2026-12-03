@@ -44,6 +44,27 @@ test('professional experience covers verified responsibilities and affiliations'
   await expect(
     page.getByText('Icarus Verilog testbenches', { exact: false }),
   ).toBeVisible()
+  await expect(
+    page.getByRole('heading', {
+      name: 'Digital VLSI and microprocessor systems',
+    }),
+  ).toBeVisible()
+  await expect(page.locator('.engineering-work')).toContainText(
+    'Cadence EDA digital-logic design and simulation',
+  )
+  for (const skill of [
+    'GitHub',
+    'YOLOv5 / YOLOv8',
+    'Object detection & image processing',
+    'Sensor fusion',
+    'RealSense & CSI cameras',
+    'RTL design',
+    'Circuit analysis',
+  ]) {
+    await expect(
+      page.locator('.skills-grid').getByText(skill, { exact: true }),
+    ).toBeVisible()
+  }
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 

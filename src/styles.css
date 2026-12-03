@@ -99,12 +99,12 @@ main:focus {
   color: var(--muted);
 }
 .small {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
 }
 .eyebrow {
   font-family: 'Courier New', monospace;
   text-transform: uppercase;
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   line-height: 1.6;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -122,6 +122,7 @@ main:focus {
 }
 .section-heading h2 {
   margin-top: 15px;
+  overflow-wrap: anywhere;
 }
 .section-intro {
   color: var(--muted);
@@ -130,7 +131,7 @@ main:focus {
   font-size: 0.95rem;
 }
 .text-link {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
   display: inline-flex;
   gap: 10px;
@@ -154,7 +155,7 @@ main:focus {
   justify-content: center;
   gap: 22px;
   padding: 15px 22px;
-  font-size: 0.81rem;
+  font-size: 0.88rem;
   font-weight: 600;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -177,7 +178,7 @@ main:focus {
 }
 .tag {
   display: inline-block;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   padding: 5px 9px;
   border: 1px solid var(--line);
@@ -240,7 +241,7 @@ main:focus {
   margin-left: auto;
 }
 .desktop-nav a {
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: var(--muted);
   padding: 37px 0;
   position: relative;
@@ -476,7 +477,7 @@ main:focus {
   color: var(--ink);
 }
 .about-copy p {
-  font-size: 0.9rem;
+  font-size: 0.97rem;
   margin-bottom: 20px;
   color: var(--muted);
 }
@@ -512,7 +513,7 @@ main:focus {
   margin-bottom: 12px;
 }
 .interest-card p {
-  font-size: 0.87rem;
+  font-size: 0.95rem;
   color: var(--muted);
   max-width: 310px;
 }
@@ -649,17 +650,17 @@ main:focus {
   color: var(--accent);
 }
 .project-subtitle {
-  font-size: 0.77rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   margin-top: 9px;
 }
 .project-description {
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   margin-top: 12px;
   margin-bottom: 21px;
 }
 .section-footnote {
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   color: var(--muted);
   margin-top: 20px;
 }
@@ -692,7 +693,7 @@ main:focus {
   font-size: 1rem;
 }
 .publication-entry p.muted {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   margin-top: 8px;
   max-width: 680px;
 }
@@ -700,7 +701,7 @@ main:focus {
   margin-left: auto;
   white-space: nowrap;
   display: block;
-  font-size: 0.61rem;
+  font-size: 0.74rem;
   border: 1px solid var(--line);
   padding: 5px 9px;
   border-radius: 3px;
@@ -721,11 +722,11 @@ main:focus {
   margin-bottom: 10px;
 }
 .education-card > p:not(.card-kicker) {
-  font-size: 0.81rem;
+  font-size: 0.91rem;
   margin-bottom: 7px;
 }
 .education-card > span {
-  font-size: 0.73rem;
+  font-size: 0.85rem;
 }
 .toolbox {
   margin-top: 40px;
@@ -749,7 +750,7 @@ main:focus {
   padding-top: 26px;
 }
 .earlier-work p {
-  font-size: 0.77rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 .earlier-work strong {
@@ -779,7 +780,7 @@ main:focus {
   margin-block: 13px;
 }
 .contact-cta p:not(.eyebrow) {
-  font-size: 0.79rem;
+  font-size: 0.95rem;
   color: #b9c9d9;
 }
 .button-light {
@@ -806,16 +807,28 @@ main:focus {
   color: var(--accent);
 }
 .site-footer p {
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   color: var(--muted);
   margin-top: 10px;
 }
 .footer-email {
   display: inline-block;
-  margin-top: 14px;
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 14px;
+}
+.footer-contact span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 3px;
 }
 .footer-email:hover {
   text-decoration: underline;
@@ -826,8 +839,9 @@ main:focus {
 }
 .footer-right nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 25px;
-  font-size: 0.71rem;
+  font-size: 0.82rem;
 }
 .footer-right nav a {
   display: flex;
@@ -854,6 +868,7 @@ main:focus {
   font-size: clamp(2.6rem, 5vw, 4rem);
   line-height: 1.15;
   margin-block: 22px;
+  overflow-wrap: anywhere;
 }
 .page-intro > p:last-child {
   font-size: 1.02rem;
@@ -879,7 +894,7 @@ main:focus {
   margin-bottom: 8px;
 }
 .notice p {
-  font-size: 0.82rem;
+  font-size: 0.91rem;
   color: var(--muted);
   max-width: 800px;
 }
@@ -915,7 +930,7 @@ main:focus {
   margin-top: 5px;
 }
 .timeline p {
-  font-size: 0.87rem;
+  font-size: 0.97rem;
   margin-top: 9px;
 }
 .timeline h3 {
@@ -926,7 +941,40 @@ main:focus {
 }
 .timeline .card-kicker {
   margin-top: 0;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
+}
+.responsibility-list {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  padding-left: 22px;
+  margin: 16px 0 0;
+  max-width: 850px;
+}
+.responsibility-list li + li {
+  margin-top: 10px;
+}
+.engineering-work article,
+.affiliation-list li {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.engineering-work p.muted,
+.affiliation-list li {
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+.engineering-work p.muted {
+  max-width: 850px;
+  margin-top: 9px;
+}
+.affiliation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.affiliation-list strong {
+  font-weight: 600;
 }
 .education-gpa {
   color: var(--accent);
@@ -949,7 +997,7 @@ main:focus {
 .coursework-details summary span {
   margin-left: 12px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 400;
 }
 .coursework-details summary:focus-visible {
@@ -970,7 +1018,7 @@ main:focus {
   padding-left: 20px;
   color: var(--muted);
   line-height: 1.6;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 .coursework-groups li {
   margin: 5px 0;
@@ -1005,7 +1053,7 @@ main:focus {
 .resume-panel-heading p:not(.eyebrow) {
   color: var(--muted);
   margin-top: 10px;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 .resume-actions {
   display: flex;
@@ -1040,7 +1088,7 @@ main:focus {
   .resume-mobile-note {
     display: block;
     color: var(--muted);
-    font-size: 0.82rem;
+    font-size: 0.91rem;
     line-height: 1.6;
   }
 }
@@ -1083,7 +1131,7 @@ main:focus {
 }
 .contact-email-list p {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   margin-top: 5px;
 }
 .contact-email {
@@ -1134,7 +1182,7 @@ main:focus {
 .contact-profile-link small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 .contact-profile-link:hover {
@@ -1190,7 +1238,7 @@ main:focus {
     font-size: 4rem;
   }
   .hero-summary {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
   .about-grid {
     gap: 55px;
@@ -1206,6 +1254,30 @@ main:focus {
   }
 }
 @media (max-width: 800px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-toggle {
+    display: grid;
+  }
+  .mobile-nav {
+    display: grid;
+    padding-bottom: 20px;
+  }
+  .mobile-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 8px;
+    border-top: 1px solid var(--line);
+    font-size: 0.94rem;
+  }
+  .mobile-nav a.active {
+    color: var(--accent);
+  }
+  .nav-actions {
+    margin-left: auto;
+  }
   .container {
     width: calc(100% - 40px);
   }
@@ -1216,7 +1288,7 @@ main:focus {
     gap: 16px;
   }
   .desktop-nav a {
-    font-size: 0.66rem;
+    font-size: 0.78rem;
     padding: 30px 0;
   }
   .desktop-nav a.active:after {
@@ -1295,7 +1367,7 @@ main:focus {
   }
   .section-heading > .text-link {
     margin-top: 8px;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
   }
   .education-grid {
     gap: 25px;
@@ -1338,32 +1410,8 @@ main:focus {
   }
 }
 @media (max-width: 640px) {
-  .desktop-nav {
-    display: none;
-  }
-  .mobile-toggle {
-    display: grid;
-  }
-  .mobile-nav {
-    display: grid;
-    padding-bottom: 20px;
-  }
-  .mobile-nav a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 8px;
-    border-top: 1px solid var(--line);
-    font-size: 0.85rem;
-  }
-  .mobile-nav a.active {
-    color: var(--accent);
-  }
   .wordmark-caption {
     display: block;
-  }
-  .nav-actions {
-    margin-left: auto;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1382,7 +1430,7 @@ main:focus {
     margin-top: 24px;
   }
   .hero-summary {
-    font-size: 0.87rem;
+    font-size: 0.97rem;
     max-width: 440px;
   }
   .hero-buttons {
@@ -1391,13 +1439,13 @@ main:focus {
   }
   .hero-buttons .button {
     padding: 13px 15px;
-    font-size: 0.74rem;
+    font-size: 0.86rem;
     gap: 16px;
   }
   .hero-buttons .cv-link {
     width: auto;
     flex-basis: 100%;
-    font-size: 0.73rem;
+    font-size: 0.85rem;
   }
   .hero-affiliation {
     margin-top: 20px;
@@ -1451,7 +1499,7 @@ main:focus {
     display: none;
   }
   .focus-strip p {
-    font-size: 0.7rem;
+    font-size: 0.81rem;
   }
   .focus-strip p:last-child {
     grid-column: auto;
@@ -1477,7 +1525,7 @@ main:focus {
     margin-top: 12px;
   }
   .section-intro {
-    font-size: 0.87rem;
+    font-size: 0.95rem;
   }
   .interest-grid {
     grid-template-columns: 1fr;
@@ -1526,16 +1574,16 @@ main:focus {
     margin-left: 0;
   }
   .publication-entry h3 {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
   .publication-entry .card-kicker {
     font-size: 8px;
   }
   .publication-entry p.muted {
-    font-size: 0.75rem;
+    font-size: 0.88rem;
   }
   .draft-label {
-    font-size: 0.57rem;
+    font-size: 0.7rem;
   }
   .education-grid {
     grid-template-columns: 1fr;
@@ -1553,7 +1601,7 @@ main:focus {
   }
   .earlier-work .text-link {
     margin-top: 20px;
-    font-size: 0.75rem;
+    font-size: 0.87rem;
   }
   .contact-cta {
     padding: 30px 25px;
@@ -1587,7 +1635,7 @@ main:focus {
     font-size: 2.7rem;
   }
   .page-intro > p:last-child {
-    font-size: 0.92rem;
+    font-size: 1rem;
   }
   .notice {
     padding: 20px;
@@ -1597,7 +1645,7 @@ main:focus {
     font-size: 0.9rem;
   }
   .notice p {
-    font-size: 0.77rem;
+    font-size: 0.9rem;
   }
   .two-columns {
     grid-template-columns: 1fr;
@@ -1615,10 +1663,10 @@ main:focus {
     font-size: 1.1rem;
   }
   .timeline p {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
   }
   .timeline .card-kicker {
-    font-size: 0.57rem;
+    font-size: 0.7rem;
   }
   .contact-panel {
     padding: 28px;
@@ -1666,7 +1714,7 @@ main:focus {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 .experience-preview strong {
@@ -1711,12 +1759,12 @@ main:focus {
 }
 .theme-grid p {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.94rem;
 }
 .research-project-link {
   margin-top: 28px;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.94rem;
 }
 .research-project-link a {
   color: var(--accent);
@@ -1735,7 +1783,7 @@ main:focus {
   gap: 8px;
   min-width: 0;
   color: var(--muted);
-  font-size: 0.71rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 .search-control {
@@ -1757,7 +1805,7 @@ main:focus {
   color: var(--ink);
   outline: none;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 .search-control:focus-within,
 .select-field select:focus-visible {
@@ -1772,7 +1820,7 @@ main:focus {
 .result-count {
   margin: 17px 0 23px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
 }
 .publication-group {
   margin: 34px 0 48px;
@@ -1805,12 +1853,12 @@ main:focus {
   padding: 25px;
   color: var(--muted);
   background: var(--surface);
-  font-size: 0.85rem;
+  font-size: 0.94rem;
 }
 .publication-entry .text-link,
 .cite-button {
   margin-top: 13px;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
 }
 .cite-button {
   display: inline-flex;
@@ -1836,7 +1884,7 @@ main:focus {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 3px;
-  font-size: 0.75rem;
+  font-size: 0.86rem;
   transition: transform 0.2s;
 }
 .filter-chips button:hover {
@@ -1874,7 +1922,7 @@ main:focus {
   gap: 13px;
   padding-top: 38px;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
 }
 .breadcrumb a {
   display: inline-flex;
@@ -1919,7 +1967,7 @@ main:focus {
   display: grid;
   gap: 13px;
   padding: 36px 0;
-  font-size: 0.75rem;
+  font-size: 0.88rem;
 }
 .case-nav .eyebrow {
   margin-bottom: 10px;
@@ -1945,7 +1993,7 @@ main:focus {
 .case-section p,
 .case-section li {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
   max-width: 760px;
 }
 .case-section ul {
@@ -1990,19 +2038,19 @@ main:focus {
   padding: 10px 14px;
   background: var(--surface);
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 .research-figure figcaption {
   margin-top: 12px;
   color: var(--ink);
-  font-size: 0.87rem;
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 .case-section .research-figure-note {
   margin-top: 7px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
 }
 .research-viewer {
   width: min(96vw, 1600px);
@@ -2109,7 +2157,7 @@ main:focus {
 }
 .evidence-card dt {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   line-height: 1.4;
 }
 .evidence-card dd {
@@ -2128,7 +2176,7 @@ main:focus {
   display: block;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -2149,7 +2197,7 @@ main:focus {
   background: var(--surface);
   border: 1px dashed var(--line);
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.88rem;
 }
 .media-placeholder svg {
   color: var(--accent);
@@ -2160,6 +2208,11 @@ main:focus {
   gap: 20px;
   padding: 48px 0;
   flex-wrap: wrap;
+}
+.case-next .text-link {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .case-paper-link {
   white-space: normal;

@@ -495,43 +495,71 @@ export const education: EducationEntry[] = [
     ],
   },
 ]
-export const experience = [
+export const graduateResearchExperience = {
+  organization: 'Tennessee Technological University',
+  role: 'Graduate Research Assistant',
+  period: 'May 2024 – Present',
+  location: 'Cookeville, Tennessee',
+  description:
+    'Collaborative research in embedded vehicle perception and security across distinct non-ROS QCar1 and ROS 2-based QCar2 testbeds, CARLA simulation, and physical testbed validation.',
+  responsibilities: [
+    'Research work spans C++/Python perception and control software on Linux, including ROS 2 configurations on QCar2.',
+    'QCar2 evaluations combine cameras, LiDAR, YOLO detection, range estimation, sensor fusion, navigation, and obstacle avoidance; approximately 30 Hz describes a measured control-loop configuration.',
+    'Supported NVIDIA Jetson bring-up and selected interface testing, plus TensorRT edge-inference benchmarking. Component and vehicle-loop timing remain separate measurements.',
+    'Controlled bench and simulation baselines and replay analysis supported investigation of a safety fallback in vehicle control.',
+    'Collaborative studies evaluated secure ROS 2/DDS communications, perception robustness, and runtime anomaly monitoring. Methods and findings were documented in coauthored journal and conference work.',
+  ],
+}
+export const industryExperience = {
+  organization: 'Robi Axiata Limited',
+  role: 'Hardware Engineer Intern',
+  period: 'December 2019 – January 2020',
+  location: 'Dhaka, Bangladesh',
+  responsibilities: [
+    'Prototyped and tested AVR/Arduino systems with microcontroller programming and interfacing.',
+    'Simulated circuits with MATLAB and LTspice and modeled networks with Cisco Packet Tracer.',
+    'Documented test configurations, simulation outcomes, and hardware/software validation procedures.',
+  ],
+}
+export const leadership = [
   {
-    organization: 'Tennessee Technological University',
-    role: 'Graduate Research Assistant',
-    period: 'May 2024 – Present',
-    location: 'Cookeville, Tennessee',
-    description:
-      'Collaborative research on embedded vehicle perception, camera and LiDAR sensing, NVIDIA Jetson testbeds, physical adversarial evaluation, ROS 2/SROS2 security, CARLA simulation, runtime monitoring, and image restoration. QCar1 and QCar2 studies use distinct configurations and evaluation methods.',
-  },
-  {
-    organization: 'Robi Axiata Limited',
-    role: 'Hardware Engineer Intern',
-    period: 'December 2019 — January 2020',
-    location: 'Dhaka, Bangladesh',
-    description:
-      'AVR/Arduino prototyping and hardware and communication simulation using MATLAB, LTspice, and Cisco Packet Tracer.',
+    organization: 'Bangladeshi Students Association, Tennessee Tech',
+    role: 'Treasurer',
+    period: '2025–2026',
+    location: null,
   },
   {
     organization: 'MIST Computer Club',
-    role: 'Treasurer',
+    role: 'Member and Treasurer during senior year',
     period: '2020',
     location: null,
-    description: 'Student organization leadership.',
   },
   {
     organization: 'National Collegiate Programming Contest (NCPC)',
     role: 'Leading Organizer',
     period: '2020',
     location: null,
-    description: 'Programming contest organization.',
   },
   {
     organization: 'Human Being Society Forever',
     role: 'Co-founder',
     period: null,
     location: null,
-    description: 'Community organization leadership.',
+  },
+]
+export const professionalAffiliations = [
+  {
+    organization: 'IEEE',
+    role: 'Graduate Student Member',
+    period: 'Since 2024',
+  },
+]
+export const selectedEngineeringWork = [
+  {
+    title: '32-bit five-stage pipelined RISC processor',
+    period: '2026',
+    description:
+      'Implemented and simulated Verilog RTL for a five-stage processor with ALU, register file, pipeline registers, hazard handling, and forwarding. Used Icarus Verilog testbenches for arithmetic, load/store, and branch behavior.',
   },
 ]
 export const mentoring = {

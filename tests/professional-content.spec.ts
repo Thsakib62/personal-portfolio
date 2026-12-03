@@ -22,17 +22,19 @@ test('confirmed education, appointments, mentoring, and honors appear on Experie
     has: page.getByRole('heading', { name: 'Internship' }),
   })
   await expect(internship).toContainText('Hardware Engineer Intern')
-  await expect(internship).toContainText('December 2019 — January 2020')
+  await expect(internship).toContainText('December 2019 – January 2020')
   await expect(internship).toContainText('Dhaka, Bangladesh')
-  await expect(internship).toContainText(
-    'MATLAB, LTspice, and Cisco Packet Tracer',
-  )
+  for (const tool of ['MATLAB', 'LTspice', 'Cisco Packet Tracer']) {
+    await expect(internship).toContainText(tool)
+  }
   const mentoring = page.locator('.inner-section').filter({
     has: page.getByRole('heading', { name: 'Mentoring' }),
   })
   await expect(mentoring).toContainText('Summers 2025 and 2026')
   await expect(mentoring).toContainText('under faculty supervision')
-  await expect(page.getByText('Treasurer')).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Treasurer', exact: true }),
+  ).toBeVisible()
   await expect(page.getByText('Leading Organizer')).toBeVisible()
   await expect(page.getByText('Co-founder')).toBeVisible()
   await expect(page.locator('.achievement-list li')).toHaveCount(3)

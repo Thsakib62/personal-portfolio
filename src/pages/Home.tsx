@@ -9,7 +9,7 @@ import {
 import { Link } from 'react-router-dom'
 import {
   education,
-  experience,
+  graduateResearchExperience,
   interests,
   profile,
   publications,
@@ -95,7 +95,7 @@ export function Home() {
               <MapPin size={18} />
             </div>
             <div>
-              <strong>From perception to protection.</strong>
+              <strong>Autonomous systems research</strong>
               <p>Autonomy · Security · Embedded AI</p>
             </div>
             <ArrowUpRight size={20} />
@@ -120,10 +120,7 @@ export function Home() {
       <section className="section container about-grid" id="about">
         <div>
           <p className="eyebrow">01 / About me</p>
-          <h2>
-            Curiosity, grounded <br />
-            in the real world.
-          </h2>
+          <h2>Embedded AI and autonomous systems</h2>
         </div>
         <div className="about-copy">
           <p className="large-copy">
@@ -146,7 +143,7 @@ export function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="02 / Research interests"
-            title="Three perspectives. One connected focus."
+            title="Research Interests"
           />
           <div className="interest-grid">
             {interests.map((interest, i) => (
@@ -165,7 +162,7 @@ export function Home() {
       <section className="section container">
         <SectionHeading
           eyebrow="03 / Selected research & engineering"
-          title="Exploring the systems we rely on."
+          title="Selected Research & Engineering Projects"
           link={{ to: '/projects', label: 'All projects' }}
         >
           Distinct research efforts in perception defense, runtime assurance,
@@ -187,11 +184,11 @@ export function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="04 / Publications"
-            title="Research, in writing."
+            title="Publications"
             link={{ to: '/research', label: 'Research & publications' }}
           >
-            Selected conference research. Each entry links to its status and
-            source context on the Research page.
+            Selected journal and conference research. The Research page lists
+            publication status and source links.
           </SectionHeading>
           <div className="publication-list">
             {publications.slice(0, 2).map((publication) => (
@@ -205,8 +202,8 @@ export function Home() {
       </section>
       <section className="section container background-section">
         <SectionHeading
-          eyebrow="05 / The foundation"
-          title="A path shaped by learning."
+          eyebrow="05 / Education & background"
+          title="Education & Background"
           link={{ to: '/experience', label: 'Education & experience' }}
         />
         <div className="education-grid">
@@ -225,7 +222,8 @@ export function Home() {
           <p className="card-kicker">Current research experience</p>
           <p>
             <strong>
-              {experience[0].role} · {experience[0].organization}
+              {graduateResearchExperience.role} ·{' '}
+              {graduateResearchExperience.organization}
             </strong>
             <span>Embedded perception · sensor integration · validation</span>
           </p>
@@ -251,7 +249,7 @@ export function Home() {
         </div>
         <div className="earlier-work">
           <p>
-            <strong>Earlier chapters</strong>Independent machine learning,
+            <strong>Earlier projects</strong>Independent machine learning,
             full-stack systems, and community leadership.
           </p>
           <Link className="text-link" to="/projects#undergraduate">

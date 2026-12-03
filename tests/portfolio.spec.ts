@@ -78,7 +78,7 @@ test('all routes load directly without horizontal overflow or inaccessible conte
     ['/experience', 'Professional Experience'],
     ['/cv', 'Resume'],
     ['/contact', 'Contact'],
-    ['/unknown', 'A path yet to be explored.'],
+    ['/unknown', 'Page not found'],
   ]) {
     await page.goto(route)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)

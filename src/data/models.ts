@@ -81,7 +81,7 @@ export interface Project {
 }
 
 export type PublicationCategory =
-  | 'Accepted journal article'
+  | 'Published journal article'
   | 'Published conference papers'
   | 'Conference extended abstract / poster'
   | 'Manuscript under review'

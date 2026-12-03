@@ -265,7 +265,7 @@ test('public pages keep publication status and omit editorial notes', async ({
   }
   await page.goto('/research')
   await expect(page.locator('#access-manuscript')).toContainText(
-    'Accepted for publication in IEEE Access, 2026',
+    'Published in IEEE Access, 2026',
   )
   await expect(page.locator('#mecc-2025')).toContainText(
     'Extended abstract and poster',

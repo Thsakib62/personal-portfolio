@@ -77,7 +77,37 @@ export function Experience() {
                 </p>
                 <h3>{item.institution}</h3>
                 <p>{item.qualification}</p>
+                {item.gpa && <p className="education-gpa">GPA: {item.gpa}</p>}
                 <p className="muted">{item.description}</p>
+                {item.research && (
+                  <p className="education-research">
+                    Research and thesis coursework: {item.research}
+                  </p>
+                )}
+                <details className="coursework-details">
+                  <summary>
+                    {index === 0 ? 'Graduate' : 'Undergraduate'} coursework
+                    <span>
+                      {item.coursework.reduce(
+                        (count, group) => count + group.courses.length,
+                        0,
+                      )}{' '}
+                      courses
+                    </span>
+                  </summary>
+                  <div className="coursework-groups">
+                    {item.coursework.map((group) => (
+                      <section key={group.group}>
+                        <h4>{group.group}</h4>
+                        <ul>
+                          {group.courses.map((course) => (
+                            <li key={course}>{course}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </details>
               </div>
             </article>
           </div>
@@ -222,16 +252,32 @@ export function Contact() {
       </PageIntro>
       <div className="contact-panel">
         <Mail size={32} strokeWidth={1.2} aria-hidden="true" />
-        <p className="eyebrow">Institutional email</p>
+        <p className="eyebrow">Email</p>
         <h2>Get in touch.</h2>
-        <a
-          className="contact-email"
-          href={`mailto:${professionalContact.email}`}
-        >
-          {professionalContact.email}
-          <ArrowUpRight size={22} aria-hidden="true" />
-        </a>
-        <p>For research and relevant engineering conversations.</p>
+        <div className="contact-email-list">
+          <div>
+            <h3>Institutional</h3>
+            <p>Research and academic correspondence</p>
+            <a
+              className="contact-email"
+              href={`mailto:${professionalContact.email}`}
+            >
+              {professionalContact.email}
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </a>
+          </div>
+          <div>
+            <h3>Personal</h3>
+            <p>Employment and professional inquiries</p>
+            <a
+              className="contact-email"
+              href={`mailto:${professionalContact.personalEmail}`}
+            >
+              {professionalContact.personalEmail}
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
       <section className="contact-profiles" aria-labelledby="profiles-heading">
         <div className="contact-profiles-heading">

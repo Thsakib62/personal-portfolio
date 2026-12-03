@@ -16,6 +16,17 @@ test('contact page uses approved links and stays accessible in both themes', asy
   const email = page.locator('main a[href="mailto:tsakib42@tntech.edu"]')
   await expect(email).toBeVisible()
   await expect(email).toHaveText(/tsakib42@tntech.edu/)
+  const personalEmail = page.locator(
+    'main a[href="mailto:thsakib.mist@gmail.com"]',
+  )
+  await expect(personalEmail).toBeVisible()
+  await expect(personalEmail).toHaveText('thsakib.mist@gmail.com')
+  await expect(
+    page.getByText('Research and academic correspondence'),
+  ).toBeVisible()
+  await expect(
+    page.getByText('Employment and professional inquiries'),
+  ).toBeVisible()
 
   for (const [label, url] of profileLinks) {
     const link = page
@@ -26,7 +37,7 @@ test('contact page uses approved links and stays accessible in both themes', asy
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     await expect(link).toBeVisible()
   }
-  await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1)
+  await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(2)
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
   await expect(page.locator('form, a[download], a[href$=".pdf"]')).toHaveCount(
     0,
@@ -46,6 +57,13 @@ test('contact page uses approved links and stays accessible in both themes', asy
   await expect(email).toBeFocused()
   expect(
     await email.evaluate((element) => getComputedStyle(element).outlineStyle),
+  ).not.toBe('none')
+  await personalEmail.focus()
+  await expect(personalEmail).toBeFocused()
+  expect(
+    await personalEmail.evaluate(
+      (element) => getComputedStyle(element).outlineStyle,
+    ),
   ).not.toBe('none')
   await page.getByRole('button', { name: 'Switch to dark theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')

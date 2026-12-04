@@ -35,6 +35,19 @@ test('build keeps Cloudflare SPA fallback and document 404 assets distinct', asy
   const missingDocumentPage = await page.request.get('/documents/404.html')
   expect(missingDocumentPage.headers()['content-type']).toContain('text/html')
   expect(await missingDocumentPage.text()).toContain('Document not found')
+  expect(await missingDocumentPage.text()).toContain('View the resume')
+})
+
+test('robots.txt is a plain-text public allow policy in source and build', async ({
+  request,
+}) => {
+  const policy = 'User-agent: *\nAllow: /\n'
+  expect(readFileSync('public/robots.txt', 'utf8')).toBe(policy)
+  expect(readFileSync('dist/robots.txt', 'utf8')).toBe(policy)
+  const response = await request.get('/robots.txt')
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toContain('text/plain')
+  expect(await response.text()).toBe(policy)
 })
 
 for (const width of [360, 1280]) {

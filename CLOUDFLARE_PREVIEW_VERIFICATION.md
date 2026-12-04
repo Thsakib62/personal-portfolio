@@ -1,6 +1,8 @@
 # Cloudflare Pages preview verification
 
-Prepared 2026-11-12; updated for the single-resume build in Phase 7G.9. This procedure is **not permission** to upload or deploy. The existing temporary Preview serves an older build; run these updated checks only after a separately authorized new Preview deployment.
+Prepared 2026-11-12; updated for the single-resume build and approved v4.2 PDF. This procedure is **not permission** to upload or deploy. The existing temporary Preview serves the earlier approved PDF; run the canonical checksum check against a new Preview only after a separately authorized upload. Other read-only live checks may be run against the older Preview with that version difference recorded.
+
+For a local `dist` build, run `npm run test:release-local` after `npm run build`. It uses the same smoke scenarios for routes, images, the exact approved PDF, navigation, themes, and axe. The two Cloudflare-specific cases (Preview noindex response and missing-document HTTP 404) remain in `test:preview` and must be verified on an authorized Pages deployment; local Vite fallback cannot establish them.
 
 ## Run only after owner authorization
 
@@ -17,7 +19,7 @@ Prepared 2026-11-12; updated for the single-resume build in Phase 7G.9. This pro
 
 | Public PDF under `/documents/`  | Approved SHA-256                                                   |
 | ------------------------------- | ------------------------------------------------------------------ |
-| `Tahmid_Hasan_Sakib_Resume.pdf` | `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457` |
+| `Tahmid_Hasan_Sakib_Resume.pdf` | `DB26168072332E2AADE3D98E40BD6A3841E874080C180729D565E98A8FA4E474` |
 
 The local and live tests import this value from `tests/fixtures/approvedResume.ts`. Do not replace or regenerate the approved PDF to make a mismatch pass. Check the six removed PDF paths on the newly deployed preview; historical deployments may still serve them.
 
@@ -39,6 +41,6 @@ Creating any project, selecting its production branch, connecting GitHub, upload
 
 ## Production gates still open
 
-Verify the actual preview behavior, Node/build logs, PDF responses, and header policy. Complete real-device and screen-reader review. Resolve public research-content, figure-rights, attribution, and security-disclosure signoffs; keep IEEE Access final metadata and MECC citation checks open, and do not upgrade REDAP's submission status without confirmation. Select the production URL and canonical/sitemap/indexing policy, then obtain separate production deployment approval. See `CLOUDFLARE_LAUNCH_CHECKLIST.md` and `CONTENT_TODO.md`.
+Verify any new Preview upload and its exact PDF response, Node/build logs, and header policy. The owner reported passing real-device, 200% zoom, screen-reader, and PDF reading-order checks on 2026-12-03; this is not formal certification. The owner approved current public research attribution and media rights and confirmed REDAP's full submission; stronger claims still require evidence. IEEE Access final metadata and MECC citation checks remain open. Confirm the actual production project and canonical/sitemap/indexing decisions, then obtain separate production deployment approval. See `CLOUDFLARE_LAUNCH_CHECKLIST.md` and `CONTENT_TODO.md`.
 
 Cloudflare documentation checked 2026-11-12: [Git integration and production branch](https://developers.cloudflare.com/pages/get-started/git-integration/), [branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/), [Direct Upload and its migration limit](https://developers.cloudflare.com/pages/get-started/direct-upload/), [preview accessibility, Access, and noindex](https://developers.cloudflare.com/pages/configuration/preview-deployments/), and [SPA/nested 404 behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/).

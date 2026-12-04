@@ -12,6 +12,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
+    "test:release-local": "playwright test --config=playwright.release-local.config.ts --grep-invert \"missing document returns|preview indexing header\"",
     "test:preview": "playwright test --config=playwright.preview.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

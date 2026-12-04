@@ -19,7 +19,7 @@ Only the finalized owner-approved resume PDF should be present in a new `dist/do
 
 | Document           | Public path                                | SHA-256                                                            |
 | ------------------ | ------------------------------------------ | ------------------------------------------------------------------ |
-| Engineering resume | `/documents/Tahmid_Hasan_Sakib_Resume.pdf` | `A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457` |
+| Engineering resume | `/documents/Tahmid_Hasan_Sakib_Resume.pdf` | `DB26168072332E2AADE3D98E40BD6A3841E874080C180729D565E98A8FA4E474` |
 
 - Run `npm test` after `npm run build`: `tests/document-download.spec.ts` checks the exact approved SHA-256, PDF MIME type, filename, build assets, and browser download. Recheck the single live preview response against `CONTENT_TODO.md` before production launch. Historical deployments may still serve removed PDFs; verify their actual behavior separately. No DOCX, private manifest, or additional PDF should be served in the new build.
 

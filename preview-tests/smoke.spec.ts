@@ -1,11 +1,14 @@
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { approvedResume } from '../tests/fixtures/approvedResume'
 
 const baseURL = process.env.PREVIEW_BASE_URL!
 const expectedOrigin = new URL(baseURL).origin
+const localRelease =
+  process.env.RELEASE_LOCAL_SMOKE === '1' &&
+  expectedOrigin === 'http://127.0.0.1:4173'
 const routes = [
   ['/', 'Tahmid Hasan Sakib'],
   ['/research', 'Autonomous Systems Research'],
@@ -200,6 +203,12 @@ test('the approved resume retains exact bytes, links, and download name', async 
     '/documents/Tahmid_Hasan_Sakib_Hardware_Electrical_Resume.pdf',
     '/documents/Tahmid_Hasan_Sakib_Research_Simulation_Resume.pdf',
   ]) {
+    if (localRelease) {
+      // Vite's local SPA fallback returns HTML 200 for absent PDF paths.
+      // Check the build inventory here; the live Preview still requires 404.
+      expect(existsSync(`dist${oldPath}`), oldPath).toBe(false)
+      continue
+    }
     const oldResponse = await request.get(oldPath, {
       maxRedirects: 0,
       failOnStatusCode: false,

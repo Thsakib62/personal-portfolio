@@ -19,6 +19,8 @@ npm test
 
 `npm run test:preview` is a separate, opt-in live Cloudflare Pages smoke suite. It requires both `PREVIEW_BASE_URL` and `PREVIEW_PROJECT`, accepts only an explicit preview-style `*.pages.dev` URL, and never starts a local server. Do not run it until a real preview deployment has been separately authorized. See `CLOUDFLARE_PREVIEW_VERIFICATION.md` for the command and scope.
 
+`npm run test:release-local` reuses the applicable Preview smoke scenarios against a locally served `dist` build. Cloudflare-only noindex and missing-document HTTP checks remain in `test:preview`; the local run checks the build inventory for removed PDFs because Vite's SPA fallback differs from Pages.
+
 ## Structure
 
 - `src/data/portfolio.ts` — structured profile, verified contact links, independent and earlier projects, publication records, skills, education, experience, mentoring, achievements, and navigation.
@@ -31,7 +33,7 @@ npm test
 - `src/components` and `src/styles.css` — shared design system, themes, navigation, figure viewer, and reusable cards.
 - `CONTENT_TODO.md` — unresolved verification and assets.
 
-The Research page separates accepted journal work, published conference papers, an extended abstract/poster contribution, a manuscript under review, and a registered manuscript awaiting full submission. BibTeX actions appear only for published conference records with the required citation fields. Final publisher metadata and some individual contribution details remain open in `CONTENT_TODO.md`.
+The Research page separates the published journal article, published conference papers, an extended abstract/poster contribution, and two manuscripts under review. BibTeX actions appear only for published conference records with the required citation fields. Final publisher metadata and any stronger individual-contribution claims remain subject to the evidence limits in `CONTENT_TODO.md`.
 
 The site contains one approved professional portrait, six approved research figures, and one owner-approved engineering resume PDF in `public/documents/`. The Resume page offers a native browser preview, open link, and same-origin download. It hosts no research video or paper PDF. Contact uses owner-authorized institutional email and professional profiles; it has no phone number or contact form. The exact resume PDF itself includes owner-approved personal contact information.
 

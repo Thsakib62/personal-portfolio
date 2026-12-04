@@ -3,5 +3,5 @@ export const approvedResume = {
   title: 'Engineering resume',
   filename: 'Tahmid_Hasan_Sakib_Resume.pdf',
   label: 'Download Resume (PDF)',
-  sha256: 'A628773404CB6FF77D1BDBE7BC082A1F50E5A51838FABED71E64C71B22515457',
+  sha256: 'DB26168072332E2AADE3D98E40BD6A3841E874080C180729D565E98A8FA4E474',
 } as const
